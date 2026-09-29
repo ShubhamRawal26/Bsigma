@@ -1,16 +1,16 @@
-```html
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beyond Sigma - Engineering Roadmap, Video Vault & Technical Publication</title>
+  <title>Beyond Sigma - Engineering Roadmap & Video Vault</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Inter Google Font -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -22,20 +22,9 @@
           },
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              400: '#818cf8',
               500: '#6366f1',
               600: '#4f46e5',
               700: '#4338ca',
-            },
-            surface: {
-              900: '#0c0e14',
-              850: '#11141d',
-              800: '#171b26',
-              750: '#1e2332',
-              700: '#272d40',
-              600: '#343b52',
             }
           }
         }
@@ -43,278 +32,233 @@
     };
   </script>
   <style>
-    /* Custom scrollbars and refined animations */
+    /* Custom sleek scrollbars */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #0c0e14;
+      background: #0b0f17;
     }
     ::-webkit-scrollbar-thumb {
-      background: #272d40;
+      background: #232d3f;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #4f46e5;
     }
+
+    /* Modal Backdrop */
     .modal-backdrop {
-      background: rgba(8, 10, 15, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(8, 11, 18, 0.85);
+      backdrop-filter: blur(12px);
     }
-    .topic-card {
-      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* Tactile Solid Block Styling (Matching Gemini Student Card) */
+    .gemini-card {
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+      position: relative;
+      border-radius: 28px;
     }
-    .topic-card:hover {
-      border-color: rgba(99, 102, 241, 0.4);
-      transform: translateY(-2px);
+    .gemini-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Circular action button like in user image */
+    .btn-circle-action {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.15s ease, box-shadow 0.2s ease;
+    }
+    .btn-circle-action:hover {
+      transform: scale(1.06);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .btn-circle-action:active {
+      transform: scale(0.94);
     }
   </style>
 </head>
-<body class="bg-[#090b10] text-neutral-200 font-sans antialiased min-h-screen selection:bg-brand-600 selection:text-white flex flex-col">
+<body class="bg-[#0b0f17] text-neutral-200 font-sans antialiased min-h-screen selection:bg-neutral-700 selection:text-white flex flex-col">
 
-<header class="sticky top-0 z-40 bg-surface-900/90 backdrop-blur-md border-b border-surface-700/60 px-4 lg:px-8 py-3.5">
+<header class="sticky top-0 z-40 bg-[#101520]/95 backdrop-blur-md border-b border-white/10 px-4 lg:px-8 py-3.5">
   <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-    <!-- Brand Info -->
-    <div class="flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center shadow-lg shadow-brand-500/20 text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center space-x-2">
-            <h1 class="text-lg font-bold tracking-tight text-white">BEYOND SIGMA</h1>
-            <span class="px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase bg-brand-500/10 text-brand-400 border border-brand-500/25 rounded-md">Pro Syllabus</span>
-          </div>
-          <p class="text-xs text-neutral-400">Roadmap, Topic-wise Video Vault & Technical Publishing</p>
-        </div>
+    <!-- Brand Title -->
+    <div class="flex items-center space-x-3.5">
+      <div class="w-10 h-10 rounded-2xl bg-white text-neutral-950 flex items-center justify-center font-black shadow-md shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+        </svg>
       </div>
-      <!-- Mobile View Toggle Buttons -->
-      <div class="flex md:hidden items-center space-x-1">
-        <button id="mobileViewRoadmapBtn" onclick="switchView('roadmap')" class="p-2 text-xs font-medium rounded-lg bg-surface-800 text-white">Vault</button>
-        <button id="mobileViewBlogsBtn" onclick="switchView('blogs')" class="p-2 text-xs font-medium rounded-lg bg-surface-900 text-neutral-400">Blogs</button>
+      <div>
+        <div class="flex items-center space-x-2">
+          <h1 class="text-base md:text-lg font-extrabold tracking-tight text-white">BEYOND SIGMA</h1>
+          <span class="px-2 py-0.5 text-[10px] font-semibold uppercase bg-white/10 text-neutral-300 border border-white/10 rounded-md">Roadmap Vault</span>
+        </div>
+        <p class="text-xs text-neutral-400">Solid Tactile Modules & Realtime Sync</p>
       </div>
     </div>
 
-    <!-- Navigation Tabs & Actions -->
+    <!-- Search & Cloud Persistence Indicator -->
     <div class="flex flex-wrap items-center gap-3">
-      <!-- Search Input -->
-      <div class="relative flex-1 md:w-64">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-neutral-500">
+      <div class="relative flex-1 md:w-72">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-neutral-500">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
         </span>
-        <input type="text" id="globalSearchInput" oninput="handleSearch(this.value)" placeholder="Search topics, videos, notes..." class="w-full pl-9 pr-3 py-1.5 text-xs bg-surface-850 border border-surface-700 rounded-lg focus:outline-none focus:border-brand-500 text-neutral-200 placeholder-neutral-500 transition-colors">
+        <input type="text" id="globalSearchInput" oninput="handleSearch(this.value)" placeholder="Search topics, modules, or tracks..." class="w-full pl-10 pr-3 py-2 text-xs bg-[#161c27] border border-white/10 rounded-2xl focus:outline-none focus:border-white/30 text-neutral-100 placeholder-neutral-500 transition-colors">
       </div>
 
-      <!-- Main Section Tabs (Desktop) -->
-      <div class="hidden md:flex items-center p-1 bg-surface-850 rounded-xl border border-surface-700/80">
-        <button id="navRoadmapBtn" onclick="switchView('roadmap')" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-brand-600 text-white shadow-sm">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
-          </svg>
-          <span>Curriculum & Videos</span>
-        </button>
-        <button id="navBlogsBtn" onclick="switchView('blogs')" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white transition-all">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
-          </svg>
-          <span>Technical Blogs</span>
-        </button>
-      </div>
-
-      <!-- Quick Action: Write Blog -->
-      <button onclick="openBlogModal()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-800 hover:bg-surface-700 text-neutral-200 border border-surface-600 transition-colors">
-        <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+      <!-- Realtime Database Status Badge (Click for Diagnostics) -->
+      <button onclick="openDiagnosticsModal()" id="syncStatusBadge" class="flex items-center space-x-2 px-3.5 py-2 rounded-2xl text-[11px] font-mono bg-[#161c27] border border-white/10 text-neutral-300 hover:border-white/20 transition-all cursor-pointer shadow-sm">
+        <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-white"></span>
+        <span id="syncStatusText">Realtime DB Active</span>
+        <svg class="w-3.5 h-3.5 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
-        <span>Write Article</span>
       </button>
-
-      <!-- Sync / Auth Status Indicator -->
-      <div id="syncStatusBadge" class="flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-950/60 border border-emerald-800/40 text-emerald-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="syncStatusText">Synced</span>
-      </div>
     </div>
   </div>
 </header>
 
-<main class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6">
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-7 space-y-6">
 
-  <!-- Overview Stats Bar -->
-  <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-    <div class="bg-surface-850 p-4 rounded-xl border border-surface-750 flex flex-col">
+  <!-- Overview Stats -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+    <div class="bg-[#141a24] p-4 rounded-3xl border border-white/10 flex flex-col justify-between shadow-lg">
       <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Total Modules</span>
-      <div class="flex items-baseline justify-between mt-1.5">
+      <div class="flex items-baseline justify-between mt-3">
         <span id="statTotalModules" class="text-2xl font-bold text-white">25</span>
-        <span class="text-xs font-mono text-brand-400 bg-brand-500/10 px-2 py-0.5 rounded">3 Tracks</span>
+        <span class="text-[11px] font-mono text-neutral-300 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">4 Tracks</span>
       </div>
     </div>
-    <div class="bg-surface-850 p-4 rounded-xl border border-surface-750 flex flex-col">
-      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Track Topics</span>
-      <div class="flex items-baseline justify-between mt-1.5">
-        <span id="statTotalTopics" class="text-2xl font-bold text-white">88</span>
-        <span id="statCompletionPct" class="text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">0% Done</span>
+    <div class="bg-[#141a24] p-4 rounded-3xl border border-white/10 flex flex-col justify-between shadow-lg">
+      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Curriculum Topics</span>
+      <div class="flex items-baseline justify-between mt-3">
+        <span id="statTotalTopics" class="text-2xl font-bold text-white">85</span>
+        <span class="text-[11px] font-mono text-neutral-300 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">Blocks</span>
       </div>
     </div>
-    <div class="bg-surface-850 p-4 rounded-xl border border-surface-750 flex flex-col">
-      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Linked Videos</span>
-      <div class="flex items-baseline justify-between mt-1.5">
+    <div class="bg-[#141a24] p-4 rounded-3xl border border-white/10 flex flex-col justify-between shadow-lg">
+      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Attached Videos</span>
+      <div class="flex items-baseline justify-between mt-3">
         <span id="statTotalVideos" class="text-2xl font-bold text-white">0</span>
-        <span class="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Vault</span>
+        <span class="text-[11px] font-mono text-neutral-300 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">Saved Vault</span>
       </div>
     </div>
-    <div class="bg-surface-850 p-4 rounded-xl border border-surface-750 flex flex-col">
-      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Blog Posts</span>
-      <div class="flex items-baseline justify-between mt-1.5">
-        <span id="statTotalBlogs" class="text-2xl font-bold text-white">0</span>
-        <span class="text-xs font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">Published</span>
+    <div class="bg-[#141a24] p-4 rounded-3xl border border-white/10 flex flex-col justify-between shadow-lg">
+      <span class="text-xs text-neutral-400 uppercase tracking-wider font-semibold">Topics Mastered</span>
+      <div class="flex items-baseline justify-between mt-3">
+        <span id="statCompletionCount" class="text-2xl font-bold text-white">0</span>
+        <span id="statCompletionPct" class="text-[11px] font-mono text-neutral-300 bg-white/10 px-2.5 py-0.5 rounded-full border border-white/10">0%</span>
       </div>
     </div>
   </section>
 
-  <div id="viewRoadmap" class="space-y-6">
-    <!-- Filter bar for curriculum tracks -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-surface-850 rounded-xl border border-surface-750">
-      <div class="flex flex-wrap items-center gap-1.5" id="trackFilterContainer">
-        <button onclick="setTrackFilter('all')" data-track="all" class="track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-brand-600 text-white">All Tracks</button>
-        <button onclick="setTrackFilter('common')" data-track="common" class="track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-surface-800 text-neutral-400 hover:text-white">Common Ground</button>
-        <button onclick="setTrackFilter('build')" data-track="build" class="track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-surface-800 text-neutral-400 hover:text-white">The Build Track</button>
-        <button onclick="setTrackFilter('logic')" data-track="logic" class="track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-surface-800 text-neutral-400 hover:text-white">The Logic Track</button>
-        <button onclick="setTrackFilter('capstone')" data-track="capstone" class="track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-surface-800 text-neutral-400 hover:text-white">Capstones & Interviews</button>
-      </div>
-
-      <div class="flex items-center space-x-2 text-xs text-neutral-400">
-        <label for="statusFilterSelect" class="font-medium text-neutral-300">Filter By:</label>
-        <select id="statusFilterSelect" onchange="renderRoadmap()" class="bg-surface-800 border border-surface-700 text-neutral-300 rounded-lg px-2.5 py-1 text-xs focus:outline-none focus:border-brand-500">
-          <option value="all">All Topics</option>
-          <option value="with-video">With Video Attached</option>
-          <option value="without-video">Needs Video Link</option>
-          <option value="completed">Completed / Mastered</option>
-          <option value="pending">Incomplete</option>
-        </select>
-      </div>
+  <!-- Filter & Action Controls -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-3 bg-[#141a24] rounded-3xl border border-white/10 shadow-md">
+    <div class="flex flex-wrap items-center gap-1.5" id="trackFilterContainer">
+      <button onclick="setTrackFilter('all')" data-track="all" class="track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition-all bg-white text-neutral-900 shadow-sm">All Tracks</button>
+      <button onclick="setTrackFilter('common')" data-track="common" class="track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-medium transition-all bg-[#1c2330] text-neutral-400 hover:text-white">Common Ground</button>
+      <button onclick="setTrackFilter('build')" data-track="build" class="track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-medium transition-all bg-[#1c2330] text-neutral-400 hover:text-white">The Build Track</button>
+      <button onclick="setTrackFilter('logic')" data-track="logic" class="track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-medium transition-all bg-[#1c2330] text-neutral-400 hover:text-white">The Logic Track</button>
+      <button onclick="setTrackFilter('capstone')" data-track="capstone" class="track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-medium transition-all bg-[#1c2330] text-neutral-400 hover:text-white">Capstones & Prep</button>
     </div>
 
-    <!-- Syllabus Sections List -->
-    <div id="syllabusContainer" class="space-y-8">
-      <!-- Injected by JavaScript -->
+    <div class="flex items-center space-x-2 text-xs text-neutral-400">
+      <label for="statusFilterSelect" class="font-medium text-neutral-300">Filter:</label>
+      <select id="statusFilterSelect" onchange="renderRoadmap()" class="bg-[#1c2330] border border-white/10 text-neutral-200 rounded-2xl px-3 py-1.5 text-xs focus:outline-none focus:border-white/30 cursor-pointer">
+        <option value="all">All Topics</option>
+        <option value="with-video">With Video Attached</option>
+        <option value="without-video">Needs Video Link</option>
+        <option value="completed">Completed / Mastered</option>
+        <option value="pending">Incomplete</option>
+      </select>
     </div>
   </div>
 
-  <div id="viewBlogs" class="hidden space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-4 bg-surface-850 rounded-xl border border-surface-750">
-      <div>
-        <h2 class="text-base font-bold text-white tracking-tight">Engineering Documentation & Notes</h2>
-        <p class="text-xs text-neutral-400 mt-0.5">Deep-dive technical write-ups, architecture breakdowns, and algorithmic proof of concepts.</p>
-      </div>
-      <button onclick="openBlogModal()" class="flex items-center justify-center space-x-2 px-4 py-2 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white shadow-md transition-all">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-        </svg>
-        <span>New Article</span>
-      </button>
-    </div>
-
-    <!-- Blog Articles Grid -->
-    <div id="blogsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Injected by JavaScript -->
-    </div>
+  <!-- Syllabus Block Grid Container -->
+  <div id="syllabusContainer" class="space-y-10">
+    <!-- Rendered dynamically -->
   </div>
 
 </main>
 
-
-<!-- Video Add/Edit Modal -->
-<div id="videoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-  <div class="bg-surface-850 border border-surface-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-    <div class="px-5 py-4 border-b border-surface-750 flex items-center justify-between">
-      <div>
-        <h3 id="videoModalTitle" class="text-sm font-bold text-white">Add Video Reference</h3>
-        <p id="videoModalSub" class="text-xs text-neutral-400 mt-0.5">Attach tutorial, livestream, or lecture</p>
+<div id="diagnosticsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
+  <div class="bg-[#141b27] border border-white/10 rounded-3xl w-full max-w-lg p-6 shadow-2xl flex flex-col space-y-4">
+    <div class="flex items-center justify-between border-b border-white/5 pb-3">
+      <div class="flex items-center space-x-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+        <h3 class="text-sm font-bold text-white">Firebase Realtime Database Diagnostics</h3>
       </div>
-      <button onclick="closeVideoModal()" class="p-1 rounded-lg hover:bg-surface-750 text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
+      <button onclick="closeDiagnosticsModal()" class="text-neutral-400 hover:text-white p-1 cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
       </button>
     </div>
-
-    <form id="videoForm" onsubmit="saveVideo(event)" class="p-5 space-y-4">
-      <input type="hidden" id="videoTopicId">
-
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Target Topic</label>
-        <input type="text" id="videoTopicTitle" readonly class="w-full px-3 py-2 text-xs bg-surface-900 border border-surface-700 rounded-lg text-neutral-300 cursor-not-allowed">
+    
+    <div class="space-y-3 text-xs font-mono">
+      <div class="bg-[#0d121c] p-3.5 rounded-2xl border border-white/5 space-y-1">
+        <div class="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">Target Realtime Database URL</div>
+        <div class="text-emerald-400 break-all text-[11px]">https://studio-7023892107-9c9ae-default-rtdb.firebaseio.com</div>
       </div>
 
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Video Title / Chapter <span class="text-brand-400">*</span></label>
-        <input type="text" id="videoTitleInput" required placeholder="e.g. FreeCodeCamp Deep Dive / Striver Sheet Explanation" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Video URL (YouTube, Loom, Vimeo, Drive) <span class="text-brand-400">*</span></label>
-        <input type="url" id="videoUrlInput" required placeholder="https://www.youtube.com/watch?v=..." class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1">Platform / Source</label>
-          <select id="videoPlatformInput" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-            <option value="YouTube">YouTube</option>
-            <option value="Loom">Loom</option>
-            <option value="Drive">Google Drive</option>
-            <option value="Coursera">Coursera</option>
-            <option value="Vimeo">Vimeo</option>
-            <option value="Other">Custom Host</option>
-          </select>
+      <div class="bg-[#0d121c] p-3.5 rounded-2xl border border-white/5 space-y-2">
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-400">Cloud Realtime Sync:</span>
+          <span id="diagRtdbStatus" class="px-2.5 py-0.5 rounded-full text-[10px] bg-neutral-800 text-neutral-300">Checking...</span>
         </div>
-        <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1">Duration / Timestamp</label>
-          <input type="text" id="videoDurationInput" placeholder="e.g. 42 mins / 14:30" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-400">Local Cache Fallback:</span>
+          <span id="diagLocalStatus" class="px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-950 text-emerald-400 border border-emerald-800/40">Active (Never Lost)</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-neutral-400">Database Engine:</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-indigo-950 text-indigo-300 border border-indigo-800/40">Pure Realtime DB (No Firestore)</span>
         </div>
       </div>
 
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Timestamps & Key Takeaways</label>
-        <textarea id="videoNotesInput" rows="3" placeholder="05:12 Event loop breakdown&#10;18:40 Thread pool vs Worker threads" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500"></textarea>
+      <div class="bg-[#0d121c] p-3.5 rounded-2xl border border-white/5 space-y-1">
+        <div class="text-neutral-400 text-[10px] uppercase font-bold tracking-wider">Realtime Event Log</div>
+        <div id="diagSyncLog" class="text-neutral-300 text-[11px] leading-relaxed break-all">Connecting to Realtime Database...</div>
       </div>
 
-      <div class="pt-2 flex items-center justify-end space-x-2">
-        <button type="button" onclick="closeVideoModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-surface-750 hover:bg-surface-700 text-neutral-300 transition-colors">Cancel</button>
-        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white shadow-md transition-colors">Save Video Link</button>
+      <div class="bg-[#1b2219] p-3 rounded-2xl border border-emerald-900/40 text-[11px] text-emerald-300 space-y-1">
+        <div class="font-bold">Firebase Realtime DB Rules Tip:</div>
+        <div>If cloud sync fails with permission denied, set your rules in Firebase Console &gt; Realtime Database &gt; Rules:</div>
+        <code class="block bg-black/50 p-2 rounded-xl text-[10px] text-emerald-200">{ "rules": { ".read": true, ".write": true } }</code>
       </div>
-    </form>
+    </div>
+
+    <div class="flex items-center justify-between pt-2 border-t border-white/5">
+      <button onclick="testManualSync()" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-2xl text-xs font-bold transition-all cursor-pointer">
+        Test Cloud Sync Now
+      </button>
+      <button onclick="closeDiagnosticsModal()" class="px-4 py-2 bg-white/10 hover:bg-white/15 text-neutral-300 rounded-2xl text-xs font-semibold cursor-pointer">
+        Close
+      </button>
+    </div>
   </div>
 </div>
 
-<!-- Video Viewer Modal -->
 <div id="videoPlayerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-  <div class="bg-surface-850 border border-surface-700 rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col">
-    <div class="px-5 py-3 border-b border-surface-750 flex items-center justify-between">
-      <div class="flex items-center space-x-2">
-        <span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>
-        <h3 id="playerModalTitle" class="text-xs font-bold text-white truncate max-w-md">Video Player</h3>
+  <div class="bg-[#141b27] border border-white/10 rounded-3xl w-full max-w-4xl overflow-hidden shadow-2xl flex flex-col">
+    <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
+      <div class="flex items-center space-x-2.5 truncate">
+        <span class="w-3 h-3 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
+        <h3 id="playerModalTitle" class="text-sm md:text-base font-bold text-white truncate max-w-lg">Video Player</h3>
       </div>
-      <button onclick="closeVideoPlayerModal()" class="p-1 rounded-lg hover:bg-surface-750 text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <button onclick="closeVideoPlayerModal()" class="p-1.5 rounded-2xl hover:bg-white/10 text-neutral-400 hover:text-white transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
         </svg>
       </button>
     </div>
-    <div class="relative w-full aspect-video bg-black" id="videoPlayerContainer">
-      <!-- Player iframe or fallback inserted here -->
-    </div>
-    <div class="p-4 bg-surface-800 border-t border-surface-750 flex items-center justify-between">
-      <div id="playerModalMeta" class="text-xs text-neutral-400 font-mono"></div>
-      <a id="playerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-700 hover:bg-surface-600 text-neutral-200 transition-colors">
-        <span>Open Original Site</span>
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="relative w-full aspect-video bg-black" id="videoPlayerContainer"></div>
+    <div class="p-4 bg-[#0d121c] border-t border-white/5 flex items-center justify-between">
+      <div id="playerModalMeta" class="text-xs text-neutral-400 font-mono truncate max-w-md"></div>
+      <a id="playerExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 px-4 py-2 rounded-2xl text-xs font-bold bg-white text-neutral-900 hover:bg-neutral-200 transition-all">
+        <span>Open on YouTube</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
         </svg>
       </a>
@@ -322,120 +266,428 @@
   </div>
 </div>
 
-<!-- Blog Editor Modal -->
-<div id="blogEditorModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-  <div class="bg-surface-850 border border-surface-700 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-    <div class="px-6 py-4 border-b border-surface-750 flex items-center justify-between">
-      <div>
-        <h3 id="blogEditorModalTitle" class="text-sm font-bold text-white">Create Technical Article</h3>
-        <p class="text-xs text-neutral-400 mt-0.5">Write documentation, architecture notes, or conceptual breakdowns</p>
-      </div>
-      <button onclick="closeBlogModal()" class="p-1 rounded-lg hover:bg-surface-750 text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-
-    <form id="blogForm" onsubmit="saveBlog(event)" class="p-6 overflow-y-auto space-y-4 flex-1">
-      <input type="hidden" id="blogPostId">
-
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Article Title <span class="text-brand-400">*</span></label>
-        <input type="text" id="blogTitleInput" required placeholder="e.g. Internals of Vector Search & HNSW Indexing" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1">Associated Roadmap Module</label>
-          <select id="blogTopicSelect" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-            <!-- Populated via JS -->
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-neutral-300 mb-1">Tags (Comma-separated)</label>
-          <input type="text" id="blogTagsInput" placeholder="Architecture, SystemDesign, C++, NextJS" class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500">
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs font-semibold text-neutral-300 mb-1">Summary / Abstract <span class="text-brand-400">*</span></label>
-        <textarea id="blogExcerptInput" rows="2" required placeholder="Brief outline summarizing the engineering problem or design pattern..." class="w-full px-3 py-2 text-xs bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500"></textarea>
-      </div>
-
-      <div>
-        <div class="flex items-center justify-between mb-1">
-          <label class="block text-xs font-semibold text-neutral-300">Article Content (Markdown / Code Supported) <span class="text-brand-400">*</span></label>
-          <span class="text-[10px] text-neutral-400">Use `code` or ```language blocks</span>
-        </div>
-        <textarea id="blogContentInput" rows="10" required placeholder="## Architecture Overview&#10;Explain the components here...&#10;&#10;```javascript&#10;const express = require('express');&#10;```" class="w-full px-3 py-2 text-xs font-mono bg-surface-900 border border-surface-700 rounded-lg text-neutral-200 focus:outline-none focus:border-brand-500 leading-relaxed"></textarea>
-      </div>
-
-      <div class="pt-3 border-t border-surface-750 flex items-center justify-end space-x-2">
-        <button type="button" onclick="closeBlogModal()" class="px-4 py-2 rounded-lg text-xs font-medium bg-surface-750 hover:bg-surface-700 text-neutral-300 transition-colors">Cancel</button>
-        <button type="submit" class="px-4 py-2 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white shadow-md transition-colors">Publish Article</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Blog Reader Modal -->
-<div id="blogReaderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-  <div class="bg-surface-850 border border-surface-700 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-    <div class="px-6 py-4 border-b border-surface-750 flex items-center justify-between">
-      <div class="flex items-center space-x-2">
-        <span id="readerTopicBadge" class="px-2 py-0.5 rounded text-[10px] font-mono font-medium bg-brand-500/10 text-brand-400 border border-brand-500/20">Module</span>
-        <span id="readerDate" class="text-xs text-neutral-400 font-mono">Date</span>
-      </div>
-      <button onclick="closeBlogReaderModal()" class="p-1 rounded-lg hover:bg-surface-750 text-neutral-400 hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-    </div>
-
-    <div class="p-6 md:p-8 overflow-y-auto space-y-6 flex-1">
-      <div>
-        <h2 id="readerTitle" class="text-2xl font-bold text-white tracking-tight leading-snug">Article Title</h2>
-        <div id="readerTags" class="flex flex-wrap gap-1.5 mt-3"></div>
-      </div>
-
-      <div id="readerExcerpt" class="p-4 rounded-xl bg-surface-800 border-l-4 border-brand-500 text-neutral-300 text-xs italic leading-relaxed">
-      </div>
-
-      <div id="readerContent" class="text-xs md:text-sm text-neutral-300 leading-relaxed space-y-4 font-sans border-t border-surface-750 pt-5">
-      </div>
-    </div>
-
-    <div class="px-6 py-3 bg-surface-900 border-t border-surface-750 flex items-center justify-between">
-      <span class="text-xs text-neutral-400">Beyond Sigma Engineering Docs</span>
-      <button onclick="closeBlogReaderModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-surface-800 hover:bg-surface-700 text-neutral-200 transition-colors">Close Reader</button>
-    </div>
-  </div>
-</div>
-
-<!-- Generic Confirmation / Message Modal (No browser alerts allowed) -->
+<!-- Custom Confirmation Modal (No alerts) -->
 <div id="customDialogModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 modal-backdrop">
-  <div class="bg-surface-850 border border-surface-700 rounded-xl p-5 max-w-sm w-full shadow-2xl">
-    <h4 id="dialogTitle" class="text-sm font-bold text-white">Notice</h4>
-    <p id="dialogMessage" class="text-xs text-neutral-300 mt-2 leading-relaxed">Message text goes here.</p>
-    <div class="mt-4 flex items-center justify-end space-x-2" id="dialogButtons">
-      <button onclick="closeDialog()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-600 hover:bg-brand-500 text-white">Understood</button>
+  <div class="bg-[#141b27] border border-white/10 rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+    <h4 id="dialogTitle" class="text-base font-bold text-white">Confirmation</h4>
+    <p id="dialogMessage" class="text-xs text-neutral-300 leading-relaxed"></p>
+    <div class="flex items-center justify-end space-x-2.5 pt-2" id="dialogButtons">
+      <button onclick="closeDialog()" class="px-4 py-2 text-xs font-semibold rounded-2xl bg-white/10 hover:bg-white/15 text-neutral-300 cursor-pointer">Cancel</button>
+      <button id="dialogConfirmBtn" class="px-4 py-2 text-xs font-bold rounded-2xl bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Confirm</button>
     </div>
   </div>
 </div>
 
-<!-- Toast notification box -->
-<div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+<!-- Toast Feedback Container -->
+<div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+<script>
+  // Complete Exhaustive Beyond Sigma Curriculum (All tracks, modules, and topics)
+  const SYLLABUS_DATA = [
+    // COMMON GROUND
+    {
+      id: "mod_fundamentals",
+      track: "common",
+      trackName: "Common Ground",
+      module: "Fundamentals",
+      description: "How the Internet, client-server models, and core protocols operate.",
+      topics: [
+        { id: "CG-01", name: "How the Internet Works" },
+        { id: "CG-02", name: "Client-Server Architecture" },
+        { id: "CG-03", name: "Internet Protocols" },
+        { id: "CG-04", name: "HTTP & HTTPS Deep Dive" }
+      ]
+    },
+    {
+      id: "mod_machine_prep",
+      track: "common",
+      trackName: "Common Ground",
+      module: "Preparing Your Machine",
+      description: "Developer tooling, modern terminal setup, and documentation literacy.",
+      topics: [
+        { id: "CG-05", name: "Git & GitHub Workflow" },
+        { id: "CG-06", name: "AI as Your Coding Partner" },
+        { id: "CG-07", name: "Reading Docs Like a Senior Engineer" }
+      ]
+    },
+    {
+      id: "mod_understanding_ai",
+      track: "common",
+      trackName: "Common Ground",
+      module: "Understanding AI",
+      description: "Core mental models, model weights, embeddings, and context limits.",
+      topics: [
+        { id: "CG-08", name: "The Map of AI & Model Paradigms" },
+        { id: "CG-09", name: "How a Model Learns & Billions of Parameters" },
+        { id: "CG-10", name: "How Models are Created & Retrained" },
+        { id: "CG-11", name: "Tokens, Context Windows & Embeddings" },
+        { id: "CG-12", name: "Why Models Hallucinate & The AI Landscape" }
+      ]
+    },
+    {
+      id: "mod_html",
+      track: "common",
+      trackName: "Common Ground",
+      module: "HTML Foundations",
+      description: "Structural markup, semantic accessibility, and browser DOM rendering.",
+      topics: [
+        { id: "CG-13", name: "HTML5 Document Structure" },
+        { id: "CG-14", name: "Semantic Elements & Accessibility" },
+        { id: "CG-15", name: "Browser Rendering Tree & Critical Rendering Path" }
+      ]
+    },
+
+    // THE BUILD TRACK
+    {
+      id: "mod_css",
+      track: "build",
+      trackName: "The Build Track",
+      module: "CSS & Modern Styling",
+      description: "Layout systems, modern responsive design, and CSS architecture.",
+      topics: [
+        { id: "BLD-01", name: "CSS Core Fundamentals & Box Model" },
+        { id: "BLD-02", name: "Working With SASS & Preprocessors" },
+        { id: "BLD-03", name: "CSS Layout Mastery: Flexbox & Grid" },
+        { id: "BLD-04", name: "Fluid Responsive Design & Media Queries" },
+        { id: "BLD-05", name: "TailwindCSS & Utility-First Frameworks" },
+        { id: "BLD-06", name: "Animations, Transforms & Motion Design" },
+        { id: "BLD-07", name: "CSS Architecture & Senior Debugging" }
+      ]
+    },
+    {
+      id: "mod_js",
+      track: "build",
+      trackName: "The Build Track",
+      module: "JavaScript & TypeScript",
+      description: "Type systems, event loops, asynchronous runtime, and TypeScript.",
+      topics: [
+        { id: "BLD-08", name: "Operators & Strict Type System" },
+        { id: "BLD-09", name: "Conditionals, Loops & Iterators" },
+        { id: "BLD-10", name: "Functions, Closures & Scope Chain" },
+        { id: "BLD-11", name: "Arrays, Objects & Functional Methods" },
+        { id: "BLD-12", name: "Browser APIs & DOM Manipulation" },
+        { id: "BLD-13", name: "Event Handling & Delegation" },
+        { id: "BLD-14", name: "Asynchronous JS, Promises & Event Loop" },
+        { id: "BLD-15", name: "TypeScript Essentials & Type Guards" }
+      ]
+    },
+    {
+      id: "mod_react_next",
+      track: "build",
+      trackName: "The Build Track",
+      module: "React & Next.js",
+      description: "Component architecture, server components, and production state.",
+      topics: [
+        { id: "BLD-16", name: "Components, Props & JSX Compilation" },
+        { id: "BLD-17", name: "State Management & Re-rendering Cycles" },
+        { id: "BLD-18", name: "Lifecycle, useEffect & Custom Hooks" },
+        { id: "BLD-19", name: "Conditional Rendering & Lists" },
+        { id: "BLD-20", name: "Routing & Application Layouts" },
+        { id: "BLD-21", name: "Server State, SWR & TanStack Query" },
+        { id: "BLD-22", name: "Global State & Redux Toolkit" },
+        { id: "BLD-23", name: "Forms, Validation & Zod Integration" },
+        { id: "BLD-24", name: "React Performance Optimization & Memoization" },
+        { id: "BLD-25", name: "Next.js App Router, SSR, SSG & ISR" },
+        { id: "BLD-26", name: "Route Handlers, Server Actions & Data Fetching" }
+      ]
+    },
+    {
+      id: "mod_backend",
+      track: "build",
+      trackName: "The Build Track",
+      module: "Backend Architecture",
+      description: "Production Node.js, Express, databases, caching, and security.",
+      topics: [
+        { id: "BLD-27", name: "Starting with Node.js & Module System" },
+        { id: "BLD-28", name: "Creating HTTP Servers & Express.js Setup" },
+        { id: "BLD-29", name: "Express Middleware & Pipeline Mechanics" },
+        { id: "BLD-30", name: "File Uploads & Stream Handling" },
+        { id: "BLD-31", name: "Relational SQL vs MongoDB / NoSQL" },
+        { id: "BLD-32", name: "RESTful API Conventions & Idempotency" },
+        { id: "BLD-33", name: "Database Indexing & Query Optimization" },
+        { id: "BLD-34", name: "Logging, Winston & Observability" },
+        { id: "BLD-35", name: "Production Project Architecture & Clean Code" },
+        { id: "BLD-36", name: "Global Error Handling & Fault Isolation" },
+        { id: "BLD-37", name: "Authentication, JWT, OAuth2 & Sessions" },
+        { id: "BLD-38", name: "WebSockets & Realtime Socket.io" },
+        { id: "BLD-39", name: "Redis Caching Patterns & Rate Limiting" },
+        { id: "BLD-40", name: "Payments Integration & Webhooks (Stripe / Razorpay)" }
+      ]
+    },
+    {
+      id: "mod_testing",
+      track: "build",
+      trackName: "The Build Track",
+      module: "Testing & Documentation",
+      description: "Automated test suites, end-to-end assertions, and technical specs.",
+      topics: [
+        { id: "BLD-41", name: "Unit Testing with Jest & Vitest" },
+        { id: "BLD-42", name: "End-to-End Testing with Playwright" },
+        { id: "BLD-43", name: "API Documentation (Swagger / OpenAPI)" },
+        { id: "BLD-44", name: "Technical Writing for Senior Engineers" }
+      ]
+    },
+    {
+      id: "mod_genai",
+      track: "build",
+      trackName: "The Build Track",
+      module: "Generative AI Engineering",
+      description: "LLM APIs, prompt engineering, structured schemas, RAG, and AI agents.",
+      topics: [
+        { id: "BLD-45", name: "How LLMs Actually Work Under the Hood" },
+        { id: "BLD-46", name: "Calling LLM APIs Efficiently & Parameter Tuning" },
+        { id: "BLD-47", name: "Prompt Engineering & Few-Shot In-Context Learning" },
+        { id: "BLD-48", name: "Structured JSON Output & Zod Schema Validation" },
+        { id: "BLD-49", name: "Tool Calling & Function Execution" },
+        { id: "BLD-50", name: "SSE Streaming Responses & Realtime Feeds" },
+        { id: "BLD-51", name: "Error Handling & Fallbacks in AI Apps" },
+        { id: "BLD-52", name: "Vector Embeddings & Semantic Search" },
+        { id: "BLD-53", name: "Vector Databases (Pinecone, Chroma, pgvector)" },
+        { id: "BLD-54", name: "Production RAG Pipelines & Chunking" },
+        { id: "BLD-55", name: "Evaluating AI Systems & Tracing" },
+        { id: "BLD-56", name: "Understanding Autonomous AI Agents" },
+        { id: "BLD-57", name: "Agent Design Patterns (ReAct, Plan & Execute)" },
+        { id: "BLD-58", name: "LangChain & LangGraph in Practice" },
+        { id: "BLD-59", name: "Multi-Agent Orchestration Architectures" }
+      ]
+    },
+    {
+      id: "mod_devops",
+      track: "build",
+      trackName: "The Build Track",
+      module: "DevOps & Containers",
+      description: "Docker, automated CI/CD, microservices, and message queues.",
+      topics: [
+        { id: "BLD-60", name: "DevOps Foundations & Linux Systems" },
+        { id: "BLD-61", name: "Docker & Containerization Mechanics" },
+        { id: "BLD-62", name: "CI/CD Automation with GitHub Actions" },
+        { id: "BLD-63", name: "Message Queues (RabbitMQ, Kafka, BullMQ)" },
+        { id: "BLD-64", name: "Microservice Foundations & Service Boundaries" },
+        { id: "BLD-65", name: "Orchestrating Microservices & Docker Compose" },
+        { id: "BLD-66", name: "Distributed Observability & Telemetry" },
+        { id: "BLD-67", name: "Production Monitoring & Incident Debugging" }
+      ]
+    },
+    {
+      id: "mod_aws",
+      track: "build",
+      trackName: "The Build Track",
+      module: "AWS & Cloud Infrastructure",
+      description: "EC2, security groups, load balancers, CDN, and production hardening.",
+      topics: [
+        { id: "BLD-68", name: "Cloud Deployments & Network Topologies" },
+        { id: "BLD-69", name: "AWS EC2 & Linux Server Configuration" },
+        { id: "BLD-70", name: "VPC, Subnets & Security Groups" },
+        { id: "BLD-71", name: "Load Balancers (ALB) & High Availability" },
+        { id: "BLD-72", name: "AWS CloudFront CDN & Static Assets" },
+        { id: "BLD-73", name: "Cloud Native Deployment Patterns" },
+        { id: "BLD-74", name: "Production Hardening, Backups & Recovery" },
+        { id: "BLD-75", name: "Cloud Cost Optimization & Performance Tuning" }
+      ]
+    },
+    {
+      id: "mod_security",
+      track: "build",
+      trackName: "The Build Track",
+      module: "Web Security & Defense",
+      description: "OWASP Top 10, penetration vectors, secure headers, and crypto.",
+      topics: [
+        { id: "BLD-76", name: "SQL & Command Injection Attacks" },
+        { id: "BLD-77", name: "Cross Site Scripting (XSS) Prevention" },
+        { id: "BLD-78", name: "CSRF & Clickjacking Protections" },
+        { id: "BLD-79", name: "Authentication Attacks & Brute Force Mitigation" },
+        { id: "BLD-80", name: "The Security Mindset & Threat Modeling" },
+        { id: "BLD-81", name: "Secure Cookies, CORS & TLS Transport Security" }
+      ]
+    },
+    {
+      id: "mod_web3",
+      track: "build",
+      trackName: "The Build Track",
+      module: "Web3 Fundamentals",
+      description: "Decentralized wallets, blockchain primitives, and smart contracts.",
+      topics: [
+        { id: "BLD-82", name: "Wallets, Public/Private Key Cryptography" },
+        { id: "BLD-83", name: "Blockchains, Gas, and EVM Chains" },
+        { id: "BLD-84", name: "Smart Contracts & Web3 Provider Libraries" }
+      ]
+    },
+
+    // THE LOGIC TRACK
+    {
+      id: "mod_cpp",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Programming with C++",
+      description: "Pointers, memory management, object-oriented systems, and STL.",
+      topics: [
+        { id: "LOG-01", name: "Basics of Programming & Compilation" },
+        { id: "LOG-02", name: "Control Flow, Loops & Switches" },
+        { id: "LOG-03", name: "Functions, Parameters & Call Stack" },
+        { id: "LOG-04", name: "Arrays Level 1 & Memory Layout" },
+        { id: "LOG-05", name: "Strings Manipulation & Pointers" },
+        { id: "LOG-06", name: "OOPS: Classes, Encapsulation, Polymorphism" },
+        { id: "LOG-07", name: "Standard Template Library (STL) Mastery" }
+      ]
+    },
+    {
+      id: "mod_dsa_foundations",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "DSA Foundations",
+      description: "Asymptotic complexity, basic sorting, searching, and recursion.",
+      topics: [
+        { id: "LOG-08", name: "Linear & Binary Search Fundamentals" },
+        { id: "LOG-09", name: "Sorting: Bubble, Selection, Insertion" },
+        { id: "LOG-10", name: "Matrix & 2D Arrays Traversal" },
+        { id: "LOG-11", name: "Time & Space Complexity (Big-O)" },
+        { id: "LOG-12", name: "Memory Management & Recursion Tracing" },
+        { id: "LOG-13", name: "Maths for Programming & Bitwise Arithmetic" }
+      ]
+    },
+    {
+      id: "mod_search_hash",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Searching & Hashing",
+      description: "Advanced binary search, merge/quick sort, and hash map mechanics.",
+      topics: [
+        { id: "LOG-14", name: "Vectors & Dynamic Arrays Level 2" },
+        { id: "LOG-15", name: "Divide & Conquer: Merge Sort & Quick Sort" },
+        { id: "LOG-16", name: "Binary Search on Answer Spaces" },
+        { id: "LOG-17", name: "Hash Maps, Collision Handling & Prefix Sums" }
+      ]
+    },
+    {
+      id: "mod_linear",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Linear Structures",
+      description: "Linked lists, stacks, queues, backtracking, and greedy paradigms.",
+      topics: [
+        { id: "LOG-18", name: "Singly & Doubly Linked Lists" },
+        { id: "LOG-19", name: "Stack & Monotonic Stack Problems" },
+        { id: "LOG-20", name: "Queue & Deque Implementations" },
+        { id: "LOG-21", name: "Bit Manipulation Tricks" },
+        { id: "LOG-22", name: "Greedy Algorithms" },
+        { id: "LOG-23", name: "Backtracking & Permutations" }
+      ]
+    },
+    {
+      id: "mod_trees_heaps",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Trees & Heaps",
+      description: "Binary trees, BST invariants, priority queues, and trie structures.",
+      topics: [
+        { id: "LOG-24", name: "Binary Trees & Traversal Techniques" },
+        { id: "LOG-25", name: "Binary Search Tree (BST) Operations" },
+        { id: "LOG-26", name: "Binary Heap & Priority Queue Applications" },
+        { id: "LOG-27", name: "Trie (Prefix Tree) Construction" }
+      ]
+    },
+    {
+      id: "mod_graphs_dp",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Graphs & Dynamic Programming",
+      description: "BFS, DFS, shortest path algorithms, 1D/2D DP, and memoization.",
+      topics: [
+        { id: "LOG-28", name: "Sliding Window & Two Pointer Paradigms" },
+        { id: "LOG-29", name: "Graph Representations, BFS & DFS" },
+        { id: "LOG-30", name: "Topological Sort & Cycle Detection" },
+        { id: "LOG-31", name: "Dijkstra, Bellman-Ford & Minimum Spanning Trees" },
+        { id: "LOG-32", name: "1D Dynamic Programming: Fibonacci & Robber" },
+        { id: "LOG-33", name: "2D Dynamic Programming: Grids, Knapsack & Subsequences" }
+      ]
+    },
+    {
+      id: "mod_lld",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "Low Level Design (LLD)",
+      description: "SOLID principles, creational/behavioral patterns, and machine coding.",
+      topics: [
+        { id: "LOG-34", name: "LLD Foundations & Clean Architecture" },
+        { id: "LOG-35", name: "SOLID Design Principles" },
+        { id: "LOG-36", name: "Creational Patterns: Singleton, Factory, Builder" },
+        { id: "LOG-37", name: "Structural Patterns: Adapter, Decorator, Facade" },
+        { id: "LOG-38", name: "Behavioral Patterns: Strategy, Observer, State" },
+        { id: "LOG-39", name: "Machine Coding Round Simulation (Parking Lot, TicTacToe)" }
+      ]
+    },
+    {
+      id: "mod_hld",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "High Level Design (HLD)",
+      description: "Distributed systems, CAP theorem, sharding, and real-world system designs.",
+      topics: [
+        { id: "LOG-40", name: "System Design Foundations & Scale Metrics" },
+        { id: "LOG-41", name: "Communication: REST, gRPC, WebSockets" },
+        { id: "LOG-42", name: "Database Sharding, Replication & CAP Theorem" },
+        { id: "LOG-43", name: "Distributed Caching & Message Brokers" },
+        { id: "LOG-44", name: "Real World: Design URL Shortener (Bitly)" },
+        { id: "LOG-45", name: "Real World: Design Scalable Chat System (WhatsApp)" },
+        { id: "LOG-46", name: "Real World: Design Video Streaming Platform (YouTube / Netflix)" }
+      ]
+    },
+    {
+      id: "mod_cs_foundations",
+      track: "logic",
+      trackName: "The Logic Track",
+      module: "CS Foundations (OS & DBMS)",
+      description: "Operating system internals, concurrency, ACID transactions, and indexing.",
+      topics: [
+        { id: "LOG-47", name: "Introduction to OS & Kernel Arch" },
+        { id: "LOG-48", name: "Process Management, Threads & Scheduling" },
+        { id: "LOG-49", name: "Virtual Memory, Paging & Allocation" },
+        { id: "LOG-50", name: "Concurrency, Deadlocks, Mutex & Semaphores" },
+        { id: "LOG-51", name: "Linux System Calls & Case Study" },
+        { id: "LOG-52", name: "DBMS Relational Model & SQL Schema" },
+        { id: "LOG-53", name: "Database Normalization (1NF, 2NF, 3NF, BCNF)" },
+        { id: "LOG-54", name: "ACID Properties & Transaction Isolation" },
+        { id: "LOG-55", name: "B-Trees, B+ Trees & Indexing Execution" }
+      ]
+    },
+
+    // CAPSTONE & INTERVIEW PREP
+    {
+      id: "mod_capstones",
+      track: "capstone",
+      trackName: "Capstones & Prep",
+      module: "Capstone Builds",
+      description: "Production-grade portfolio flagships.",
+      topics: [
+        { id: "CAP-01", name: "Forge: AI Code Editor Core Architecture" },
+        { id: "CAP-02", name: "Forge: Inline AI Edits & Autonomous Agent Mode" },
+        { id: "CAP-03", name: "AI Chat Platform: Context Engine & Memory" },
+        { id: "CAP-04", name: "AI Chat Platform: Multi-Chat & Multimodal Analysis" }
+      ]
+    },
+    {
+      id: "mod_interview_prep",
+      track: "capstone",
+      trackName: "Capstones & Prep",
+      module: "Interview Mastery",
+      description: "Behavioral, technical whiteboard, and offer negotiation strategy.",
+      topics: [
+        { id: "CAP-05", name: "Tech Resume & Portfolio Optimization" },
+        { id: "CAP-06", name: "Behavioral & Leadership Principles" },
+        { id: "CAP-07", name: "Live System Design Whiteboard Strategy" },
+        { id: "CAP-08", name: "Live Coding & Take-Home Project Execution" },
+        { id: "CAP-09", name: "Full Mock Interviews & Offer Negotiation" }
+      ]
+    }
+  ];
+</script>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-  import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
 
-  // App identifier and custom Firebase configuration
-  const appId = typeof __app_id !== 'undefined' ? __app_id : 'studio-7023892107-9c9ae';
-  
+  // Configuration provided strictly for Realtime Database
   const configuredFirebase = {
     apiKey: "AIzaSyAUsElQzqYW_Ldp8iU-3UTMPokx-bfWV4Q",
     authDomain: "studio-7023892107-9c9ae.firebaseapp.com",
@@ -446,514 +698,122 @@
     appId: "1:825837550877:web:a10213195396e05007f5f4"
   };
 
-  let db = null;
+  let rtdb = null;
   let auth = null;
-  let currentUser = null;
-  let isFirestoreActive = false;
 
-  // Complete Syllabus Roadmap Dataset (100% Comprehensive Coverage from Beyond Sigma)
-  const SYLLABUS_DATA = [
+  // Solid, rich, matte dark palettes (matching reference image; no neon tints)
+  const TACTILE_PALETTES = [
     {
-      id: "cg_fund",
-      track: "common",
-      trackName: "Common Ground",
-      module: "Fundamentals",
-      description: "How the Internet Works, Client-Server Architecture, Protocols, HTTP & HTTPS",
-      topics: [
-        { id: "cg_fund_1", name: "How the Internet Works" },
-        { id: "cg_fund_2", name: "Client-Server Architecture" },
-        { id: "cg_fund_3", name: "Internet Protocols (TCP, IP, UDP, DNS)" },
-        { id: "cg_fund_4", name: "HTTP & HTTPS Deep Dive" }
-      ]
+      bgCard: "bg-[#212631]",
+      border: "border-[#32394a]",
+      tagBg: "bg-[#2c3342] text-neutral-300 border-[#3d4659]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "cg_machine",
-      track: "common",
-      trackName: "Common Ground",
-      module: "Preparing Your Machine",
-      description: "Git & GitHub, AI as Your Coding Partner, Reading Docs Like a Senior",
-      topics: [
-        { id: "cg_mach_1", name: "Git & GitHub Version Control Mastery" },
-        { id: "cg_mach_2", name: "AI as Your Engineering Partner" },
-        { id: "cg_mach_3", name: "Reading Documentation Like a Senior" }
-      ]
+      bgCard: "bg-[#1c242c]",
+      border: "border-[#2a3642]",
+      tagBg: "bg-[#242f3a] text-neutral-300 border-[#334250]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "cg_ai",
-      track: "common",
-      trackName: "Common Ground",
-      module: "Understanding AI",
-      description: "Model architecture, parameters, training, tokenization, context windows and embeddings",
-      topics: [
-        { id: "cg_ai_1", name: "The Map of AI & Core Architecture" },
-        { id: "cg_ai_2", name: "How a Model Learns (Weights, Gradients, Loss)" },
-        { id: "cg_ai_3", name: "Billions of Parameters & Scaling Laws" },
-        { id: "cg_ai_4", name: "How Models Are Created & Retrained" },
-        { id: "cg_ai_5", name: "Tokens, Context Windows & Embeddings" },
-        { id: "cg_ai_6", name: "Why Models Hallucinate & Mitigation Strategies" },
-        { id: "cg_ai_7", name: "The Modern AI Landscape & Tools" }
-      ]
+      bgCard: "bg-[#1c2621]",
+      border: "border-[#2b3932]",
+      tagBg: "bg-[#24312b] text-neutral-300 border-[#33443c]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "cg_html",
-      track: "common",
-      trackName: "Common Ground",
-      module: "HTML & Browser Rendering",
-      description: "HTML structure, semantic markup, DOM tree construction, rendering pipeline",
-      topics: [
-        { id: "cg_html_1", name: "HTML5 Structure & Semantic Elements" },
-        { id: "cg_html_2", name: "Browser Rendering Engine & Critical Render Path" }
-      ]
+      bgCard: "bg-[#26221d]",
+      border: "border-[#3a342c]",
+      tagBg: "bg-[#312b25] text-neutral-300 border-[#443c34]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "bld_css",
-      track: "build",
-      trackName: "The Build Track",
-      module: "CSS & Modern Styling",
-      description: "Core fundamentals, SASS, layout mastery, responsive design, Tailwind, animations, architecture",
-      topics: [
-        { id: "bld_css_1", name: "CSS Core Fundamentals & Specificity" },
-        { id: "bld_css_2", name: "Working With SASS & Preprocessors" },
-        { id: "bld_css_3", name: "CSS Layout Mastery (Flexbox & Grid)" },
-        { id: "bld_css_4", name: "Responsive Design & Adaptive Units" },
-        { id: "bld_css_5", name: "TailwindCSS & Utility Architecture" },
-        { id: "bld_css_6", name: "Animations & Modern Motion Design" },
-        { id: "bld_css_7", name: "CSS Architecture & Senior Debugging" }
-      ]
+      bgCard: "bg-[#251e23]",
+      border: "border-[#392d36]",
+      tagBg: "bg-[#31272f] text-neutral-300 border-[#443641]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "bld_js",
-      track: "build",
-      trackName: "The Build Track",
-      module: "JavaScript & TypeScript",
-      description: "Type systems, loops, functional programming, DOM, async JS, event loop, TypeScript essentials",
-      topics: [
-        { id: "bld_js_1", name: "Operators & Type System Internals" },
-        { id: "bld_js_2", name: "Conditionals, Loops & Iterators" },
-        { id: "bld_js_3", name: "Functions, Closures & Execution Context" },
-        { id: "bld_js_4", name: "Arrays & Advanced Array Methods" },
-        { id: "bld_js_5", name: "Objects & Prototype Chain" },
-        { id: "bld_js_6", name: "Browser APIs & DOM Manipulation" },
-        { id: "bld_js_7", name: "Event Handling & Delegation" },
-        { id: "bld_js_8", name: "Asynchronous JavaScript, Promises & Event Loop" },
-        { id: "bld_js_9", name: "TypeScript Essentials & Type Safety" }
-      ]
+      bgCard: "bg-[#211f27]",
+      border: "border-[#322f3c]",
+      tagBg: "bg-[#2a2732] text-neutral-300 border-[#3c3747]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     },
     {
-      id: "bld_react",
-      track: "build",
-      trackName: "The Build Track",
-      module: "React & Next.js",
-      description: "Components, state, lifecycles, hooks, routing, Redux, Next.js App Router, SSR, Server Actions",
-      topics: [
-        { id: "bld_rct_1", name: "Components, JSX & Props Architecture" },
-        { id: "bld_rct_2", name: "State Management & Re-rendering Cycles" },
-        { id: "bld_rct_3", name: "Lifecycle & useEffect Discipline" },
-        { id: "bld_rct_4", name: "Conditional Rendering & Pattern Guards" },
-        { id: "bld_rct_5", name: "Essential Hooks (useMemo, useCallback, useRef)" },
-        { id: "bld_rct_6", name: "Routing, Layouts & App Structure" },
-        { id: "bld_rct_7", name: "Server State & TanStack Query APIs" },
-        { id: "bld_rct_8", name: "Global State & Redux Toolkit" },
-        { id: "bld_rct_9", name: "Forms, Validation (Zod) & Performance Optimization" },
-        { id: "bld_rct_10", name: "Next.js App Router & Server Components" },
-        { id: "bld_rct_11", name: "APIs & Next.js Server Actions" }
-      ]
-    },
-    {
-      id: "bld_backend",
-      track: "build",
-      trackName: "The Build Track",
-      module: "Backend Architecture",
-      description: "Node.js, Express, SQL, MongoDB, REST APIs, logging, auth, WebSockets, Redis, payments",
-      topics: [
-        { id: "bld_be_1", name: "Node.js Core & Libuv Architecture" },
-        { id: "bld_be_2", name: "HTTP Server & Express.js Setup" },
-        { id: "bld_be_3", name: "Middleware Chain & File Handling" },
-        { id: "bld_be_4", name: "SQL (PostgreSQL) Relational Design" },
-        { id: "bld_be_5", name: "MongoDB & NoSQL Modeling" },
-        { id: "bld_be_6", name: "Production REST APIs & Database Optimization" },
-        { id: "bld_be_7", name: "Logging, Telemetry & Error Handling" },
-        { id: "bld_be_8", name: "Authentication (JWT, Sessions) & Authorization" },
-        { id: "bld_be_9", name: "WebSockets & Real-time Socket.io" },
-        { id: "bld_be_10", name: "Redis Caching Strategies" },
-        { id: "bld_be_11", name: "Payment Gateways & Webhooks Integration" }
-      ]
-    },
-    {
-      id: "bld_testing",
-      track: "build",
-      trackName: "The Build Track",
-      module: "Testing & Documentation",
-      description: "Unit testing with Jest, End-to-End with Playwright, OpenAPI docs, developer writing",
-      topics: [
-        { id: "bld_tst_1", name: "Unit Testing with Jest & Mocking" },
-        { id: "bld_tst_2", name: "End-to-End Testing with Playwright" },
-        { id: "bld_tst_3", name: "API Documentation (Swagger/OpenAPI)" },
-        { id: "bld_tst_4", name: "Technical Writing & Architecture Specs" }
-      ]
-    },
-    {
-      id: "bld_genai",
-      track: "build",
-      trackName: "The Build Track",
-      module: "Generative AI Engineering",
-      description: "LLM APIs, prompt engineering, structured JSON output, tool calling, RAG, agents, LangChain",
-      topics: [
-        { id: "bld_ai_1", name: "How LLMs Actually Work Under the Hood" },
-        { id: "bld_ai_2", name: "Calling LLM APIs & Token Management" },
-        { id: "bld_ai_3", name: "Prompt Engineering & Few-Shot Techniques" },
-        { id: "bld_ai_4", name: "Structured JSON Output & Zod Validation" },
-        { id: "bld_ai_5", name: "Tool Calling & Function Orchestration" },
-        { id: "bld_ai_6", name: "Streaming Responses & AI Error Handling" },
-        { id: "bld_ai_7", name: "Vector Embeddings & Vector Databases (Pinecone/Milvus)" },
-        { id: "bld_ai_8", name: "RAG Pipeline (Chunking, Retrieval, Generation)" },
-        { id: "bld_ai_9", name: "Evaluating AI Systems & Benchmark Metrics" },
-        { id: "bld_ai_10", name: "AI Agents & Autonomous Loop Design Patterns" },
-        { id: "bld_ai_11", name: "LangChain, LangGraph & Multi-Agent Architecture" }
-      ]
-    },
-    {
-      id: "bld_devops",
-      track: "build",
-      trackName: "The Build Track",
-      module: "DevOps & Containers",
-      description: "DevOps foundation, Docker, CI/CD, message queues, microservices, observability",
-      topics: [
-        { id: "bld_dops_1", name: "DevOps Foundations & Linux CLI" },
-        { id: "bld_dops_2", name: "Docker Containerization & Multi-stage Builds" },
-        { id: "bld_dops_3", name: "CI/CD Automation (GitHub Actions)" },
-        { id: "bld_dops_4", name: "Message Queues (RabbitMQ / Kafka)" },
-        { id: "bld_dops_5", name: "Microservice Foundations & API Gateways" },
-        { id: "bld_dops_6", name: "Orchestrating Microservices & Kubernetes Basics" },
-        { id: "bld_dops_7", name: "Distributed Observability & Production Monitoring" }
-      ]
-    },
-    {
-      id: "bld_aws",
-      track: "build",
-      trackName: "The Build Track",
-      module: "AWS & Cloud Infrastructure",
-      description: "Cloud deployment, EC2, security groups, load balancers, CloudFront, caching, cost",
-      topics: [
-        { id: "bld_aws_1", name: "Cloud Deployments & Network Topologies" },
-        { id: "bld_aws_2", name: "AWS EC2, VPC & Security Groups" },
-        { id: "bld_aws_3", name: "Load Balancers (ALB) & High Availability" },
-        { id: "bld_aws_4", name: "AWS CloudFront CDN & Static Edge" },
-        { id: "bld_aws_5", name: "Cloud Native Deployment (ECS/EKS)" },
-        { id: "bld_aws_6", name: "Production Hardening, Logging & Cost Optimization" }
-      ]
-    },
-    {
-      id: "bld_sec",
-      track: "build",
-      trackName: "The Build Track",
-      module: "Web Security",
-      description: "Injections, XSS, CSRF, auth attacks, server-side exploits, cookies, CORS, security mindset",
-      topics: [
-        { id: "bld_sec_1", name: "SQL & NoSQL Injection Attacks" },
-        { id: "bld_sec_2", name: "Cross Site Scripting (XSS) Defenses" },
-        { id: "bld_sec_3", name: "CSRF & Clickjacking Protection" },
-        { id: "bld_sec_4", name: "Authentication Attacks & Session Hijacking" },
-        { id: "bld_sec_5", name: "Server-Side Attacks & Rate Limiting" },
-        { id: "bld_sec_6", name: "Cookies, SameSite, CORS & Transport Security" }
-      ]
-    },
-    {
-      id: "bld_web3",
-      track: "build",
-      trackName: "The Build Track",
-      module: "Web3 Basics",
-      description: "Crypto wallets, blockchain networks, and smart contract fundamentals",
-      topics: [
-        { id: "bld_w3_1", name: "Wallets, Chains, and Smart Contracts" }
-      ]
-    },
-    {
-      id: "log_cpp",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Programming with C++",
-      description: "Basics of programming, control flow, loops, functions, arrays, strings, OOP, STL",
-      topics: [
-        { id: "log_cpp_1", name: "Basics of Programming & Memory Models" },
-        { id: "log_cpp_2", name: "Control Flow, Loops & Conditionals" },
-        { id: "log_cpp_3", name: "Functions, Pointers & References" },
-        { id: "log_cpp_4", name: "Arrays Level 1 & String Manipulation" },
-        { id: "log_cpp_5", name: "OOP Fundamentals (Classes, Polymorphism, Inheritance)" },
-        { id: "log_cpp_6", name: "Standard Template Library (STL Vector, Map, Set)" }
-      ]
-    },
-    {
-      id: "log_dsa_found",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "DSA Foundations",
-      description: "Searching, sorting, 2D matrix, time/space complexity, memory & recursion, math",
-      topics: [
-        { id: "log_dsa_1", name: "Searching Algorithms (Linear, Binary Search)" },
-        { id: "log_dsa_2", name: "Sorting Algorithms (Merge, Quick, Insertion)" },
-        { id: "log_dsa_3", name: "Matrix & 2D Array Traversal" },
-        { id: "log_dsa_4", name: "Time & Space Complexity (Big-O Analysis)" },
-        { id: "log_dsa_5", name: "Memory Stack & Recursion Basics" },
-        { id: "log_dsa_6", name: "Math & Bitwise Tricks for Programming" }
-      ]
-    },
-    {
-      id: "log_search_hash",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Searching & Hashing",
-      description: "Vectors level 2, sorting level 2, advanced binary search, collision handling",
-      topics: [
-        { id: "log_sh_1", name: "Arrays & Vectors Level 2" },
-        { id: "log_sh_2", name: "Sorting Level 2 & Custom Comparators" },
-        { id: "log_sh_3", name: "Binary Search on Answer Spaces" },
-        { id: "log_sh_4", name: "Hashing Level 2 & Hash Maps Internals" }
-      ]
-    },
-    {
-      id: "log_linear",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Linear Structures",
-      description: "Linked list, stack & queue, bit manipulation, greedy approach, recursion & backtracking",
-      topics: [
-        { id: "log_lin_1", name: "Singly & Doubly Linked Lists" },
-        { id: "log_lin_2", name: "Stack & Queue Implementations" },
-        { id: "log_lin_3", name: "Bit Manipulation Deep Dive" },
-        { id: "log_lin_4", name: "Greedy Algorithms" },
-        { id: "log_lin_5", name: "Recursion & Backtracking (Subsets, N-Queens)" }
-      ]
-    },
-    {
-      id: "log_trees",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Trees & Heaps",
-      description: "Binary tree, BST, heaps, priority queues, trie data structure",
-      topics: [
-        { id: "log_tr_1", name: "Binary Trees & Traversal (Inorder, Preorder, Postorder)" },
-        { id: "log_tr_2", name: "Binary Search Trees (BST) & Validation" },
-        { id: "log_tr_3", name: "Binary Heap & Priority Queues" },
-        { id: "log_tr_4", name: "Trie (Prefix Trees) & Autocomplete" }
-      ]
-    },
-    {
-      id: "log_graphs_dp",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Graphs & Dynamic Programming",
-      description: "Sliding window, BFS/DFS, shortest path, 1D DP, 2D DP, memoization, knapsack",
-      topics: [
-        { id: "log_gdp_1", name: "Sliding Window & Two Pointers Mastery" },
-        { id: "log_gdp_2", name: "Graphs Representation & BFS / DFS" },
-        { id: "log_gdp_3", name: "Shortest Paths (Dijkstra, Bellman-Ford)" },
-        { id: "log_gdp_4", name: "Disjoint Set Union (DSU) & MST" },
-        { id: "log_gdp_5", name: "Dynamic Programming 1D (Fibonacci, Frog Jump)" },
-        { id: "log_gdp_6", name: "Dynamic Programming 2D & Knapsack Patterns" }
-      ]
-    },
-    {
-      id: "log_lld",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "Low Level Design (LLD)",
-      description: "LLD foundations, SOLID principles, creational/structural/behavioral patterns, machine coding",
-      topics: [
-        { id: "log_lld_1", name: "LLD Foundations & Object-Oriented Modeling" },
-        { id: "log_lld_2", name: "SOLID Design Principles" },
-        { id: "log_lld_3", name: "Creational Patterns (Factory, Singleton, Builder)" },
-        { id: "log_lld_4", name: "Structural Patterns (Adapter, Decorator, Facade)" },
-        { id: "log_lld_5", name: "Behavioral Patterns (Strategy, Observer, State)" },
-        { id: "log_lld_6", name: "Machine Coding Rounds (Parking Lot, Tic-Tac-Toe)" }
-      ]
-    },
-    {
-      id: "log_hld",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "High Level Design (HLD)",
-      description: "System design foundations, communication & data layer, distributed systems, real-world scaling",
-      topics: [
-        { id: "log_hld_1", name: "System Design Foundations & Capacity Planning" },
-        { id: "log_hld_2", name: "Communication Protocols & Data Partitioning (Sharding)" },
-        { id: "log_hld_3", name: "Core Infrastructure (Load Balancers, Reverse Proxies)" },
-        { id: "log_hld_4", name: "Distributed Systems, CAP Theorem & Consensus" },
-        { id: "log_hld_5", name: "Real World Design: URL Shortener & Rate Limiter" },
-        { id: "log_hld_6", name: "Real World Design: Distributed Chat & Newsfeed" }
-      ]
-    },
-    {
-      id: "log_cs_core",
-      track: "logic",
-      trackName: "The Logic Track",
-      module: "CS Foundations (OS & DBMS)",
-      description: "OS process management, memory, concurrency, transactions, normalization, indexing",
-      topics: [
-        { id: "log_cs_1", name: "OS Process & Thread Management" },
-        { id: "log_cs_2", name: "Memory Management & Virtual Memory" },
-        { id: "log_cs_3", name: "Concurrency, Deadlocks & Synchronization Primitives" },
-        { id: "log_cs_4", name: "DBMS Relational Model & Normalization (1NF-BCNF)" },
-        { id: "log_cs_5", name: "ACID Transactions & Concurrency Control" },
-        { id: "log_cs_6", name: "SQL Indexing (B-Trees) & Query Optimization" }
-      ]
-    },
-    {
-      id: "cap_finishing",
-      track: "capstone",
-      trackName: "Capstones & Interviews",
-      module: "Capstone Builds",
-      description: "Forge AI code editor, real-time AI Chat Platform with RAG, context engine and inline agent",
-      topics: [
-        { id: "cap_bld_1", name: "Forge: AI Code Editor Core & Workspace" },
-        { id: "cap_bld_2", name: "Forge: Inline AI Edits & Agent Mode" },
-        { id: "cap_bld_3", name: "AI Chat Platform: Context Engine & Memory" },
-        { id: "cap_bld_4", name: "AI Chat Platform: Multimodal Image & Web Access" }
-      ]
-    },
-    {
-      id: "cap_interview",
-      track: "capstone",
-      trackName: "Capstones & Interviews",
-      module: "Interview Mastery & Placement",
-      description: "Resume & LinkedIn, behavioral, mock interviews, whiteboard rounds, take-home projects",
-      topics: [
-        { id: "cap_int_1", name: "Resume Engineering & Proof-of-Work Portfolio" },
-        { id: "cap_int_2", name: "Behavioral & STAR Method Interview Rounds" },
-        { id: "cap_int_3", name: "Live System Design Whiteboarding" },
-        { id: "cap_int_4", name: "Technical Mock Interviews & Live Coding" }
-      ]
+      bgCard: "bg-[#1e2329]",
+      border: "border-[#2d353e]",
+      tagBg: "bg-[#272d34] text-neutral-300 border-[#373f4a]",
+      btnCircle: "bg-white text-neutral-950 hover:bg-neutral-100",
+      accentText: "text-neutral-300"
     }
   ];
 
-  // In-Memory Application State (Syncable with Firestore)
-  let appState = {
-    // Topic completion status: { [topicId]: 'pending' | 'in-progress' | 'completed' }
+  // In-memory app state with automatic localStorage cache
+  const appState = {
     topicStatus: {},
-    // Videos array: [ { id, topicId, topicName, title, url, platform, duration, notes, createdAt } ]
-    videos: [],
-    // Blogs array: [ { id, title, topicModule, tags, excerpt, content, createdAt } ]
-    blogs: []
+    videos: []
   };
 
-  // Pre-seed sample blogs if empty so user has immediate rich documentation
-  const DEFAULT_BLOGS = [
-    {
-      id: "blog_seed_1",
-      title: "Understanding Node.js Event Loop & Libuv Under Real Production Load",
-      topicModule: "Backend Architecture",
-      tags: ["Node.js", "Libuv", "Concurrency", "Backend"],
-      excerpt: "A deep dive into timers, I/O polling, check phase (setImmediate), and microtasks queue order.",
-      content: `The Node.js event loop runs on top of Libuv, handling asynchronous I/O with a single execution thread.\n\n## The Six Phases of Event Loop\n1. **Timers**: Executes callbacks scheduled by setTimeout() and setInterval().\n2. **Pending Callbacks**: Executes I/O callbacks deferred to the next loop iteration.\n3. **Idle, Prepare**: Used only internally by Libuv.\n4. **Poll**: Retrieves new I/O events; executes I/O-related callbacks.\n5. **Check**: setImmediate() callbacks are invoked here.\n6. **Close Callbacks**: Socket or handle close events (e.g. socket.on('close')).\n\n\`\`\`javascript\nconsole.log('1: Start');\nsetTimeout(() => console.log('2: Timer callback'), 0);\nsetImmediate(() => console.log('3: Immediate callback'));\nprocess.nextTick(() => console.log('4: Next tick microtask'));\nconsole.log('5: End');\n\`\`\`\n\n### Microtasks Priority\nNotice that \`process.nextTick\` and resolved Promises execute immediately after the current operation finishes, before the event loop advances to the next phase!`,
-      createdAt: "2026-09-28"
-    },
-    {
-      id: "blog_seed_2",
-      title: "Sliding Window Pattern: From Brute-Force O(N²) to Optimal O(N) in C++",
-      topicModule: "Graphs & Dynamic Programming",
-      tags: ["C++", "DSA", "Algorithms", "SlidingWindow"],
-      excerpt: "Mastering fixed-size vs dynamic-size sliding windows for string and array subarray challenges.",
-      content: `When dealing with contiguous subarrays or substrings, sliding window avoids recalculating duplicate overlapping ranges.\n\n## Template for Dynamic Sliding Window\n\`\`\`cpp\n#include <vector>\n#include <unordered_map>\nusing namespace std;\n\nint lengthOfLongestSubstringKDistinct(string s, int k) {\n    unordered_map<char, int> freq;\n    int left = 0, maxLen = 0;\n    for (int right = 0; right < s.size(); right++) {\n        freq[s[right]]++;\n        while (freq.size() > k) {\n            freq[s[left]]--;\n            if (freq[s[left]] == 0) freq.erase(s[left]);\n            left++;\n        }\n        maxLen = max(maxLen, right - left + 1);\n    }\n    return maxLen;\n}\n\`\`\`\nBoth \`left\` and \`right\` pointers traverse the string at most once, turning quadratic complexity into linear time O(N).`,
-      createdAt: "2026-09-29"
-    }
-  ];
+  const LOCAL_CACHE_KEY = 'beyond_sigma_state_v2';
 
-  // Active UI filters
+  // Load from local cache immediately on startup so no data is ever lost
+  function loadLocalCache() {
+    try {
+      const cached = localStorage.getItem(LOCAL_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed.topicStatus) appState.topicStatus = parsed.topicStatus;
+        if (parsed.videos && Array.isArray(parsed.videos)) appState.videos = parsed.videos;
+      }
+    } catch (e) {
+      console.warn("Local cache note:", e);
+    }
+  }
+
+  function saveLocalCache() {
+    try {
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({
+        topicStatus: appState.topicStatus,
+        videos: appState.videos,
+        savedAt: new Date().toISOString()
+      }));
+    } catch (e) {
+      console.warn("Local storage write error:", e);
+    }
+  }
+
   let currentTrackFilter = 'all';
   let currentSearchQuery = '';
 
-  async function setupCloudSync() {
-    try {
-      // Determine active configuration (environment config or provided project config)
-      let activeConfig = configuredFirebase;
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          activeConfig = JSON.parse(__firebase_config);
-        } catch (e) {
-          activeConfig = configuredFirebase;
-        }
-      }
+  function updateStats() {
+    let totalTopics = 0;
+    let completedCount = 0;
 
-      if (activeConfig && activeConfig.apiKey) {
-        const app = initializeApp(activeConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
+    SYLLABUS_DATA.forEach(mod => {
+      mod.topics.forEach(t => {
+        totalTopics++;
+        if (appState.topicStatus[t.id] === 'completed') completedCount++;
+      });
+    });
 
-        // Sign in first before any queries (RULE 3 compliance)
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
+    const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
+    const elMods = document.getElementById('statTotalModules');
+    const elTopics = document.getElementById('statTotalTopics');
+    const elDone = document.getElementById('statCompletionCount');
+    const elPct = document.getElementById('statCompletionPct');
+    const elVids = document.getElementById('statTotalVideos');
 
-        currentUser = auth.currentUser;
-        if (currentUser) {
-          isFirestoreActive = true;
-          updateSyncBadge(true, "Cloud Connected");
-
-          // Listen to Realtime Document in compliant public path (RULE 1 & RULE 2)
-          const vaultDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'vault_state');
-          onSnapshot(vaultDocRef, (snap) => {
-            if (snap.exists()) {
-              const data = snap.data();
-              if (data) {
-                appState.topicStatus = data.topicStatus || {};
-                appState.videos = data.videos || [];
-                appState.blogs = data.blogs && data.blogs.length > 0 ? data.blogs : DEFAULT_BLOGS;
-                renderRoadmap();
-                renderBlogs();
-                updateStats();
-              }
-            } else {
-              // Initial sync of local seed data
-              saveStateToCloud();
-            }
-          }, (err) => {
-            console.warn("Firestore snapshot listener notification:", err);
-            updateSyncBadge(false, "Local Store Active");
-          });
-          return;
-        }
-      }
-    } catch (err) {
-      console.warn("Firebase initialization notice, using local session state:", err);
-    }
-
-    // Fallback initialize
-    appState.blogs = DEFAULT_BLOGS;
-    updateSyncBadge(false, "Active (Session)");
-    renderRoadmap();
-    renderBlogs();
-    updateStats();
-  }
-
-  async function saveStateToCloud() {
-    if (!isFirestoreActive || !db || !auth || !auth.currentUser) return;
-    try {
-      const vaultDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'vault_state');
-      await setDoc(vaultDocRef, {
-        topicStatus: appState.topicStatus,
-        videos: appState.videos,
-        blogs: appState.blogs,
-        lastUpdated: new Date().toISOString()
-      }, { merge: true });
-      updateSyncBadge(true, "Saved to Cloud");
-    } catch (err) {
-      console.error("Failed to persist state:", err);
-      updateSyncBadge(false, "Sync Error");
-    }
-  }
-
-  function updateSyncBadge(isOk, text) {
-    const badge = document.getElementById('syncStatusBadge');
-    const label = document.getElementById('syncStatusText');
-    if (!badge || !label) return;
-    label.textContent = text;
-    if (isOk) {
-      badge.className = "flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-emerald-950/60 border border-emerald-800/40 text-emerald-400";
-    } else {
-      badge.className = "flex items-center space-x-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-800 border border-neutral-700 text-neutral-300";
-    }
+    if (elMods) elMods.textContent = SYLLABUS_DATA.length;
+    if (elTopics) elTopics.textContent = totalTopics;
+    if (elDone) elDone.textContent = completedCount;
+    if (elPct) elPct.textContent = `${pct}% Done`;
+    if (elVids) elVids.textContent = appState.videos.length;
   }
 
   window.renderRoadmap = function() {
@@ -961,18 +821,15 @@
     if (!container) return;
 
     const statusFilter = document.getElementById('statusFilterSelect')?.value || 'all';
-
     let renderedHtml = '';
-    let totalTopicsCount = 0;
-    let completedTopicsCount = 0;
 
-    SYLLABUS_DATA.forEach((module) => {
-      // Track filter
+    SYLLABUS_DATA.forEach((module, moduleIdx) => {
       if (currentTrackFilter !== 'all' && module.track !== currentTrackFilter) {
         return;
       }
 
-      // Filter topics inside module
+      const palette = TACTILE_PALETTES[moduleIdx % TACTILE_PALETTES.length];
+
       const filteredTopics = module.topics.filter(topic => {
         const isCompleted = appState.topicStatus[topic.id] === 'completed';
         const hasVideo = appState.videos.some(v => v.topicId === topic.id);
@@ -982,14 +839,12 @@
         if (statusFilter === 'with-video' && !hasVideo) return false;
         if (statusFilter === 'without-video' && hasVideo) return false;
 
-        // Search query match
         if (currentSearchQuery) {
           const q = currentSearchQuery.toLowerCase();
           const matchTopic = topic.name.toLowerCase().includes(q);
           const matchModule = module.module.toLowerCase().includes(q);
           const matchDesc = module.description.toLowerCase().includes(q);
-          const matchVideo = appState.videos.some(v => v.topicId === topic.id && v.url.toLowerCase().includes(q));
-          if (!matchTopic && !matchModule && !matchDesc && !matchVideo) return false;
+          if (!matchTopic && !matchModule && !matchDesc) return false;
         }
 
         return true;
@@ -999,69 +854,65 @@
         return;
       }
 
-      // Track badge styles
-      let trackBadgeColor = "text-neutral-400 border-neutral-700 bg-neutral-800";
-      if (module.track === 'common') trackBadgeColor = "text-amber-400 border-amber-500/30 bg-amber-500/10";
-      if (module.track === 'build') trackBadgeColor = "text-sky-400 border-sky-500/30 bg-sky-500/10";
-      if (module.track === 'logic') trackBadgeColor = "text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
-      if (module.track === 'capstone') trackBadgeColor = "text-purple-400 border-purple-500/30 bg-purple-500/10";
-
-      // Module block header with responsive card grid
       renderedHtml += `
-        <section class="bg-surface-850/80 rounded-2xl border border-surface-750 p-5 shadow-sm space-y-4">
-          <div class="flex flex-col md:flex-row md:items-center justify-between pb-3 border-b border-surface-750/70 gap-2">
+        <section class="bg-[#121722] rounded-[32px] border border-white/10 p-5 md:p-7 shadow-xl space-y-6">
+          
+          <!-- Module Header -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-white/10 gap-3">
             <div>
-              <div class="flex items-center space-x-2">
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold border ${trackBadgeColor}">${module.trackName}</span>
-                <h3 class="text-sm md:text-base font-bold text-white tracking-tight">${module.module}</h3>
+              <div class="flex items-center space-x-2.5">
+                <span class="px-3 py-1 rounded-xl text-[10px] font-mono uppercase font-bold bg-white/10 text-neutral-300 border border-white/10">${escapeHtml(module.trackName)}</span>
+                <h3 class="text-base md:text-xl font-bold text-white tracking-tight">${escapeHtml(module.module)}</h3>
               </div>
-              <p class="text-xs text-neutral-400 mt-1">${module.description}</p>
+              <p class="text-xs text-neutral-400 mt-1 max-w-2xl">${escapeHtml(module.description)}</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <span class="text-xs font-mono text-neutral-400 bg-surface-800 px-2.5 py-1 rounded-md border border-surface-700">${filteredTopics.length} Blocks</span>
+            <div>
+              <span class="text-xs font-mono text-neutral-300 bg-[#19202e] px-3.5 py-1.5 rounded-2xl border border-white/10">${filteredTopics.length} Topics</span>
             </div>
           </div>
 
-          <!-- Grid of Topic Blocks -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Tactile Solid Cards (Matching the Gemini Reference Image) -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       `;
 
-      // Render each topic as a distinct card block
       filteredTopics.forEach(topic => {
-        totalTopicsCount++;
         const isCompleted = appState.topicStatus[topic.id] === 'completed';
-        if (isCompleted) completedTopicsCount++;
-
         const topicVideo = appState.videos.find(v => v.topicId === topic.id);
         const hasVideo = !!topicVideo;
 
         renderedHtml += `
-          <div class="topic-card bg-surface-900 border ${isCompleted ? 'border-emerald-500/40 bg-emerald-950/10' : (hasVideo ? 'border-brand-500/30' : 'border-surface-750')} rounded-xl p-4 flex flex-col justify-between shadow-sm relative overflow-hidden">
+          <div class="gemini-card ${palette.bgCard} border ${isCompleted ? 'border-white/40 ring-1 ring-white/20' : palette.border} p-6 flex flex-col justify-between shadow-xl min-h-[220px]">
             
-            <!-- Top Card Header: Topic Info & Completion Indicator -->
+            <!-- Top Card Header: ID & Status Badge -->
             <div>
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <span class="text-[10px] font-mono font-medium ${isCompleted ? 'text-emerald-400' : 'text-neutral-500'}">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-mono font-bold tracking-wider text-neutral-400">
                   ${topic.id}
                 </span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono border ${isCompleted ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-surface-800 text-neutral-400 border-surface-700'}">
-                  ${isCompleted ? 'Completed' : 'Incomplete'}
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold border ${isCompleted ? 'bg-white text-neutral-950 font-bold border-white' : palette.tagBg}">
+                  ${isCompleted ? 'Mastered' : (hasVideo ? 'Video Attached' : 'Pending')}
                 </span>
               </div>
 
-              <h4 class="text-xs font-semibold text-neutral-100 leading-snug line-clamp-2 ${isCompleted ? 'text-neutral-300' : ''}">
+              <!-- Main Bold White Headline (Exact Gemini Card Typographic Weight) -->
+              <h4 class="text-lg font-extrabold text-white leading-tight tracking-tight mt-1">
                 ${escapeHtml(topic.name)}
               </h4>
+
+              <!-- Secondary Subtitle/Description (Like Gemini card subtitle) -->
+              <p class="text-xs text-neutral-400 mt-2.5 line-clamp-2 leading-relaxed">
+                ${escapeHtml(module.module)}: Master core engineering concepts for ${escapeHtml(topic.name)}.
+              </p>
             </div>
 
-            <!-- Middle/Bottom Action Area -->
-            <div class="mt-4 pt-3 border-t border-surface-800">
+            <!-- Bottom Interactive Area -->
+            <div class="mt-6 pt-4 border-t border-white/10">
               ${!hasVideo ? `
-                <!-- NO VIDEO: Show link add input block -->
+                <!-- NO VIDEO: Input YouTube Link + Dedicated Save Button -->
                 <div class="space-y-2">
-                  <div class="flex items-center space-x-1.5">
+                  <div class="flex items-center space-x-2">
                     <div class="relative flex-1">
-                      <span class="absolute inset-y-0 left-0 flex items-center pl-2.5 pointer-events-none text-neutral-500">
+                      <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-neutral-400">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -1070,64 +921,62 @@
                       <input 
                         type="url" 
                         id="input_yt_${topic.id}" 
-                        placeholder="Paste YouTube Link..." 
-                        class="w-full pl-8 pr-2 py-1.5 text-[11px] bg-surface-800 border border-surface-700 rounded-lg text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-brand-500 transition-colors"
+                        placeholder="Paste YouTube link here..." 
+                        class="w-full pl-9 pr-3 py-2.5 text-xs bg-black/40 border border-white/15 rounded-2xl text-neutral-100 placeholder-neutral-400 focus:outline-none focus:border-white transition-all shadow-inner"
                         onkeydown="if(event.key === 'Enter'){ saveInlineVideo('${topic.id}', '${encodeURIComponent(topic.name)}'); }"
                       >
                     </div>
                     <button 
                       onclick="saveInlineVideo('${topic.id}', '${encodeURIComponent(topic.name)}')" 
-                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-brand-600 hover:bg-brand-500 text-white transition-colors flex items-center space-x-1 shadow-sm"
-                      title="Attach YouTube link"
+                      class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-neutral-950 hover:bg-neutral-200 transition-all transform active:scale-95 shadow-md flex items-center space-x-1.5 shrink-0 cursor-pointer"
+                      title="Save link into Vault"
                     >
-                      <span>Add</span>
+                      <span>Save</span>
                     </button>
                   </div>
-                  <p class="text-[10px] text-neutral-500 font-mono">Add URL to activate play and completion</p>
+                  <p class="text-[10px] text-neutral-400 font-mono">Link will immediately lock into your database</p>
                 </div>
               ` : `
-                <!-- VIDEO ATTACHED: Add option is hidden. Play & Complete activated -->
-                <div class="space-y-2.5">
-                  <!-- Attached Video Details Bar -->
-                  <div class="flex items-center justify-between bg-surface-850 px-2.5 py-1.5 rounded-lg border border-surface-750">
-                    <div class="flex items-center space-x-2 truncate">
-                      <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                      <span class="text-[11px] font-mono text-neutral-300 truncate max-w-[170px]" title="${escapeHtml(topicVideo.url)}">
+                <!-- VIDEO ATTACHED: Active Controls with the White Circular Button from Screenshot -->
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between bg-black/40 px-3.5 py-2 rounded-2xl border border-white/10">
+                    <div class="flex items-center space-x-2.5 truncate">
+                      <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
+                      <span class="text-xs font-mono text-neutral-200 truncate max-w-[170px]" title="${escapeHtml(topicVideo.url)}">
                         ${escapeHtml(topicVideo.title || 'YouTube Attached')}
                       </span>
                     </div>
                     <button 
                       onclick="removeVideoLink('${topicVideo.id}')" 
-                      class="p-1 text-neutral-400 hover:text-rose-400 rounded hover:bg-surface-800 transition-colors" 
+                      class="p-1.5 text-neutral-400 hover:text-white rounded-xl hover:bg-white/10 transition-colors cursor-pointer" 
                       title="Remove or Change Video"
                     >
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                       </svg>
                     </button>
                   </div>
 
-                  <!-- Activated Action Buttons (Play & Complete) -->
-                  <div class="grid grid-cols-2 gap-2">
-                    <button 
-                      onclick="playVideo('${encodeURIComponent(JSON.stringify(topicVideo))}')" 
-                      class="w-full flex items-center justify-center space-x-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white shadow-sm transition-all"
-                    >
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                      </svg>
-                      <span>Play</span>
-                    </button>
-
+                  <div class="flex items-center justify-between gap-3 pt-1">
                     <button 
                       onclick="toggleTopicComplete('${topic.id}')" 
-                      class="w-full flex items-center justify-center space-x-1.5 py-1.5 px-3 rounded-lg text-xs font-semibold transition-all ${isCompleted ? 'bg-emerald-600/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-600/30' : 'bg-surface-800 text-neutral-200 border border-surface-700 hover:bg-surface-750'}"
+                      class="flex-1 flex items-center justify-center space-x-2 py-3 px-3 rounded-2xl text-xs font-bold transition-all transform active:scale-95 cursor-pointer ${isCompleted ? 'bg-white text-neutral-950 shadow-md font-extrabold' : 'bg-white/10 text-neutral-200 hover:bg-white/15 border border-white/10'}"
                     >
-                      <svg class="w-3.5 h-3.5 ${isCompleted ? 'text-emerald-400' : 'text-neutral-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
                       </svg>
-                      <span>${isCompleted ? 'Completed' : 'Complete'}</span>
+                      <span>${isCompleted ? 'Completed' : 'Mark Complete'}</span>
+                    </button>
+
+                    <!-- Exact Iconic White Circular Chevron Action Button from Reference Image -->
+                    <button 
+                      onclick="playVideo('${encodeURIComponent(JSON.stringify(topicVideo))}')" 
+                      class="w-12 h-12 rounded-full ${palette.btnCircle} btn-circle-action flex items-center justify-center shrink-0 cursor-pointer shadow-xl"
+                      title="Play Video"
+                    >
+                      <svg class="w-5 h-5 ml-0.5 text-neutral-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" d="M9 5l7 7-7 7"></path>
+                      </svg>
                     </button>
                   </div>
                 </div>
@@ -1146,8 +995,8 @@
 
     if (renderedHtml === '') {
       container.innerHTML = `
-        <div class="p-12 text-center bg-surface-850 rounded-2xl border border-surface-750">
-          <p class="text-sm text-neutral-300 font-semibold">No syllabus topics match your criteria</p>
+        <div class="p-12 text-center bg-[#141a24] rounded-3xl border border-white/10">
+          <p class="text-sm text-neutral-300 font-semibold">No topics match your criteria</p>
           <p class="text-xs text-neutral-500 mt-1">Try resetting the filter or clearing the search box.</p>
         </div>
       `;
@@ -1156,13 +1005,69 @@
     }
   };
 
-  window.saveInlineVideo = function(topicId, topicNameEnc) {
+  async function persistState() {
+    // 1. Immediately save to browser local storage so user data is never lost
+    saveLocalCache();
+
+    updateSyncBadge(true, "Saving...");
+    logDiag("Saving payload: " + appState.videos.length + " videos, " + Object.keys(appState.topicStatus).length + " completed topics");
+
+    const payload = {
+      topicStatus: appState.topicStatus,
+      videos: appState.videos,
+      lastUpdated: new Date().toISOString()
+    };
+
+    let rtdbSuccess = false;
+
+    // 2. Realtime Database SDK persistence
+    if (rtdb) {
+      try {
+        const vaultRef = ref(rtdb, 'beyond_sigma/vault');
+        await set(vaultRef, payload);
+        rtdbSuccess = true;
+        setDiagBadge('diagRtdbStatus', 'SDK Connected (Synced)', 'text-emerald-400 bg-emerald-950/60');
+      } catch (err) {
+        logDiag("RTDB SDK note: " + err.message);
+      }
+    }
+
+    // 3. Realtime Database direct REST fallback
+    if (!rtdbSuccess) {
+      try {
+        const res = await fetch(`${configuredFirebase.databaseURL}/beyond_sigma/vault.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          rtdbSuccess = true;
+          setDiagBadge('diagRtdbStatus', 'REST Connected (200 OK)', 'text-emerald-400 bg-emerald-950/60');
+        } else {
+          logDiag("RTDB REST Response Status: " + res.status + " " + res.statusText);
+        }
+      } catch (e) {
+        logDiag("RTDB REST Network: " + e.message);
+      }
+    }
+
+    if (rtdbSuccess) {
+      updateSyncBadge(true, "Realtime DB Synced");
+      logDiag("Realtime Database sync succeeded at " + new Date().toLocaleTimeString());
+    } else {
+      // Local is 100% saved
+      updateSyncBadge(false, "Saved Locally");
+      logDiag("Saved to persistent local storage. Cloud write blocked by Firebase rules. Set rules in console to allow cloud sync.");
+    }
+  }
+
+  window.saveInlineVideo = async function(topicId, topicNameEnc) {
     const inputEl = document.getElementById(`input_yt_${topicId}`);
     if (!inputEl) return;
     const url = inputEl.value.trim();
 
     if (!url) {
-      showToast("Please enter a valid video link");
+      showToast("Please enter a valid YouTube link");
       return;
     }
 
@@ -1179,124 +1084,47 @@
       createdAt: new Date().toISOString().split('T')[0]
     };
 
-    // Remove existing if any, then prepend
     appState.videos = appState.videos.filter(v => v.topicId !== topicId);
     appState.videos.unshift(newVideo);
 
     renderRoadmap();
     updateStats();
-    saveStateToCloud();
-    showToast("Video attached! Play and Complete are now activated.");
+    showToast("Link added! Persisting...");
+    await persistState();
   };
 
   window.removeVideoLink = function(videoId) {
-    showCustomConfirm("Remove Video Link", "This will reactivate the link input option for this block. Remove video?", () => {
+    showCustomConfirm("Remove Video Link", "This will reactivate the link input option for this topic. Remove video?", async () => {
       appState.videos = appState.videos.filter(v => v.id !== videoId);
       renderRoadmap();
       updateStats();
-      saveStateToCloud();
+      await persistState();
       showToast("Video link removed. Add option reactivated.");
     });
   };
 
-  window.toggleTopicComplete = function(topicId) {
+  window.toggleTopicComplete = async function(topicId) {
     const current = appState.topicStatus[topicId];
     if (current === 'completed') {
       delete appState.topicStatus[topicId];
-      showToast("Marked topic as Incomplete");
+      showToast("Marked as Incomplete");
     } else {
       appState.topicStatus[topicId] = 'completed';
-      showToast("Marked topic as Completed!");
+      showToast("Topic Mastered!");
     }
 
     renderRoadmap();
     updateStats();
-    saveStateToCloud();
-  };
-
-  window.renderBlogs = function() {
-    const container = document.getElementById('blogsContainer');
-    if (!container) return;
-
-    if (!appState.blogs || appState.blogs.length === 0) {
-      container.innerHTML = `
-        <div class="col-span-full p-12 text-center bg-surface-850 rounded-2xl border border-surface-750">
-          <p class="text-sm text-neutral-300 font-semibold">No engineering blogs yet</p>
-          <p class="text-xs text-neutral-500 mt-1">Document what you learned or save architecture blueprints.</p>
-          <button onclick="openBlogModal()" class="mt-4 px-4 py-2 rounded-lg text-xs font-medium bg-brand-600 text-white">Create First Article</button>
-        </div>
-      `;
-      return;
-    }
-
-    container.innerHTML = appState.blogs.map(blog => `
-      <article class="bg-surface-850 border border-surface-750 rounded-2xl p-5 flex flex-col justify-between hover:border-surface-700 transition-all shadow-sm">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-brand-500/10 text-brand-400 border border-brand-500/20 truncate">${escapeHtml(blog.topicModule || 'Core')}</span>
-            <span class="text-[10px] font-mono text-neutral-400">${escapeHtml(blog.createdAt || 'Recent')}</span>
-          </div>
-
-          <h3 onclick="readBlog('${blog.id}')" class="text-sm font-bold text-white hover:text-brand-400 cursor-pointer transition-colors leading-snug line-clamp-2">
-            ${escapeHtml(blog.title)}
-          </h3>
-
-          <p class="text-xs text-neutral-400 mt-2 line-clamp-3 leading-relaxed">
-            ${escapeHtml(blog.excerpt)}
-          </p>
-
-          <div class="flex flex-wrap gap-1.5 mt-4">
-            ${(blog.tags || []).map(tag => `
-              <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-800 text-neutral-400 border border-surface-700">#${escapeHtml(tag)}</span>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="pt-4 mt-4 border-t border-surface-750 flex items-center justify-between">
-          <button onclick="readBlog('${blog.id}')" class="text-xs font-medium text-brand-400 hover:text-brand-300 flex items-center space-x-1">
-            <span>Read Publication</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          </button>
-
-          <div class="flex items-center space-x-1">
-            <button onclick="editBlog('${blog.id}')" class="p-1.5 rounded-lg hover:bg-surface-750 text-neutral-400 hover:text-white transition-colors" title="Edit">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-              </svg>
-            </button>
-            <button onclick="deleteBlog('${blog.id}')" class="p-1.5 rounded-lg hover:bg-rose-900/40 text-neutral-400 hover:text-rose-300 transition-colors" title="Delete">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  };
-
-  window.cycleTopicStatus = function(topicId) {
-    const current = appState.topicStatus[topicId] || 'pending';
-    let next = 'in-progress';
-    if (current === 'in-progress') next = 'completed';
-    else if (current === 'completed') next = 'pending';
-
-    appState.topicStatus[topicId] = next;
-    renderRoadmap();
-    updateStats();
-    saveStateToCloud();
-    showToast(`Topic updated to ${next.toUpperCase()}`);
+    await persistState();
   };
 
   window.setTrackFilter = function(track) {
     currentTrackFilter = track;
     document.querySelectorAll('.track-filter-btn').forEach(btn => {
       if (btn.getAttribute('data-track') === track) {
-        btn.className = "track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-brand-600 text-white";
+        btn.className = "track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-semibold transition-all bg-white text-neutral-900 shadow-sm";
       } else {
-        btn.className = "track-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-surface-800 text-neutral-400 hover:text-white";
+        btn.className = "track-filter-btn px-3.5 py-1.5 rounded-2xl text-xs font-medium transition-all bg-[#1a2233] text-neutral-400 hover:text-white";
       }
     });
     renderRoadmap();
@@ -1305,109 +1133,6 @@
   window.handleSearch = function(val) {
     currentSearchQuery = (val || '').trim();
     renderRoadmap();
-  };
-
-  window.switchView = function(view) {
-    const roadmapView = document.getElementById('viewRoadmap');
-    const blogsView = document.getElementById('viewBlogs');
-    const navRoadmapBtn = document.getElementById('navRoadmapBtn');
-    const navBlogsBtn = document.getElementById('navBlogsBtn');
-    const mobileViewRoadmapBtn = document.getElementById('mobileViewRoadmapBtn');
-    const mobileViewBlogsBtn = document.getElementById('mobileViewBlogsBtn');
-
-    if (view === 'roadmap') {
-      roadmapView.classList.remove('hidden');
-      blogsView.classList.add('hidden');
-      if (navRoadmapBtn) navRoadmapBtn.className = "flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-brand-600 text-white shadow-sm";
-      if (navBlogsBtn) navBlogsBtn.className = "flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white transition-all";
-      if (mobileViewRoadmapBtn) mobileViewRoadmapBtn.className = "p-2 text-xs font-medium rounded-lg bg-surface-800 text-white";
-      if (mobileViewBlogsBtn) mobileViewBlogsBtn.className = "p-2 text-xs font-medium rounded-lg bg-surface-900 text-neutral-400";
-    } else {
-      roadmapView.classList.add('hidden');
-      blogsView.classList.remove('hidden');
-      if (navRoadmapBtn) navRoadmapBtn.className = "flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-400 hover:text-white transition-all";
-      if (navBlogsBtn) navBlogsBtn.className = "flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-brand-600 text-white shadow-sm";
-      if (mobileViewRoadmapBtn) mobileViewRoadmapBtn.className = "p-2 text-xs font-medium rounded-lg bg-surface-900 text-neutral-400";
-      if (mobileViewBlogsBtn) mobileViewBlogsBtn.className = "p-2 text-xs font-medium rounded-lg bg-surface-800 text-white";
-    }
-  };
-
-  function updateStats() {
-    let totalTopics = 0;
-    let completedCount = 0;
-
-    SYLLABUS_DATA.forEach(mod => {
-      mod.topics.forEach(t => {
-        totalTopics++;
-        if (appState.topicStatus[t.id] === 'completed') completedCount++;
-      });
-    });
-
-    const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
-    document.getElementById('statTotalModules').textContent = SYLLABUS_DATA.length;
-    document.getElementById('statTotalTopics').textContent = totalTopics;
-    document.getElementById('statCompletionPct').textContent = `${pct}% Done`;
-    document.getElementById('statTotalVideos').textContent = appState.videos.length;
-    document.getElementById('statTotalBlogs').textContent = appState.blogs.length;
-  }
-
-  window.openVideoModal = function(topicId, topicNameEnc) {
-    const modal = document.getElementById('videoModal');
-    const form = document.getElementById('videoForm');
-    form.reset();
-
-    const topicName = decodeURIComponent(topicNameEnc);
-    document.getElementById('videoTopicId').value = topicId;
-    document.getElementById('videoTopicTitle').value = topicName;
-    document.getElementById('videoModalTitle').textContent = `Add Video: ${topicName}`;
-
-    modal.classList.remove('hidden');
-  };
-
-  window.closeVideoModal = function() {
-    document.getElementById('videoModal').classList.add('hidden');
-  };
-
-  window.saveVideo = function(e) {
-    e.preventDefault();
-    const topicId = document.getElementById('videoTopicId').value;
-    const topicTitle = document.getElementById('videoTopicTitle').value;
-    const title = document.getElementById('videoTitleInput').value.trim();
-    const url = document.getElementById('videoUrlInput').value.trim();
-    const platform = document.getElementById('videoPlatformInput').value;
-    const duration = document.getElementById('videoDurationInput').value.trim();
-    const notes = document.getElementById('videoNotesInput').value.trim();
-
-    if (!topicId || !title || !url) return;
-
-    const newVideo = {
-      id: 'vid_' + Date.now(),
-      topicId,
-      topicName: topicTitle,
-      title,
-      url,
-      platform,
-      duration,
-      notes,
-      createdAt: new Date().toISOString().split('T')[0]
-    };
-
-    appState.videos.unshift(newVideo);
-    closeVideoModal();
-    renderRoadmap();
-    updateStats();
-    saveStateToCloud();
-    showToast("Video link successfully attached!");
-  };
-
-  window.deleteVideo = function(videoId) {
-    showCustomConfirm("Delete Video Reference", "Are you sure you want to remove this video from your syllabus vault?", () => {
-      appState.videos = appState.videos.filter(v => v.id !== videoId);
-      renderRoadmap();
-      updateStats();
-      saveStateToCloud();
-      showToast("Video link removed.");
-    });
   };
 
   window.playVideo = function(videoJsonEnc) {
@@ -1419,10 +1144,9 @@
     const container = document.getElementById('videoPlayerContainer');
 
     titleEl.textContent = video.title;
-    metaEl.textContent = `${video.topicName} • ${video.platform || 'Web'}`;
+    metaEl.textContent = `${video.topicName} • ${video.platform || 'YouTube'}`;
     linkEl.href = video.url;
 
-    // Check for YouTube Embed support
     const ytId = extractYouTubeID(video.url);
     if (ytId) {
       container.innerHTML = `
@@ -1430,14 +1154,10 @@
       `;
     } else {
       container.innerHTML = `
-        <div class="flex flex-col items-center justify-center h-full p-6 text-center bg-surface-900">
-          <svg class="w-12 h-12 text-brand-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-          </svg>
-          <p class="text-sm font-semibold text-white">External Video Destination</p>
-          <p class="text-xs text-neutral-400 max-w-sm mt-1">This link points to an external host (${escapeHtml(video.platform)}). Click below to view in full player.</p>
-          <a href="${escapeHtml(video.url)}" target="_blank" rel="noopener noreferrer" class="mt-4 px-4 py-2 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-500 text-white transition-colors">
-            Launch Video Player
+        <div class="flex flex-col items-center justify-center h-full p-6 text-center bg-[#0e131d]">
+          <p class="text-sm font-semibold text-white">External Video Link</p>
+          <a href="${escapeHtml(video.url)}" target="_blank" rel="noopener noreferrer" class="mt-4 px-5 py-2.5 rounded-2xl text-xs font-bold bg-white text-neutral-950 transition-colors shadow-lg">
+            Open in Browser
           </a>
         </div>
       `;
@@ -1454,179 +1174,10 @@
   };
 
   function extractYouTubeID(url) {
+    if (!url) return null;
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
     const match = url.match(regExp);
     return (match && match[2].length === 11) ? match[2] : null;
-  }
-
-  window.openBlogModal = function(preselectedModule) {
-    const modal = document.getElementById('blogEditorModal');
-    const form = document.getElementById('blogForm');
-    form.reset();
-
-    document.getElementById('blogPostId').value = '';
-    document.getElementById('blogEditorModalTitle').textContent = 'Create Technical Article';
-
-    // Populate modules dropdown
-    const select = document.getElementById('blogTopicSelect');
-    select.innerHTML = SYLLABUS_DATA.map(m => `
-      <option value="${escapeHtml(m.module)}">${escapeHtml(m.trackName)}: ${escapeHtml(m.module)}</option>
-    `).join('');
-
-    if (preselectedModule) {
-      select.value = decodeURIComponent(preselectedModule);
-    }
-
-    modal.classList.remove('hidden');
-  };
-
-  window.closeBlogModal = function() {
-    document.getElementById('blogEditorModal').classList.add('hidden');
-  };
-
-  window.saveBlog = function(e) {
-    e.preventDefault();
-    const id = document.getElementById('blogPostId').value;
-    const title = document.getElementById('blogTitleInput').value.trim();
-    const topicModule = document.getElementById('blogTopicSelect').value;
-    const rawTags = document.getElementById('blogTagsInput').value.trim();
-    const excerpt = document.getElementById('blogExcerptInput').value.trim();
-    const content = document.getElementById('blogContentInput').value.trim();
-
-    if (!title || !content || !excerpt) return;
-
-    const tags = rawTags ? rawTags.split(',').map(t => t.trim()).filter(Boolean) : ['General'];
-
-    if (id) {
-      // Edit existing
-      const index = appState.blogs.findIndex(b => b.id === id);
-      if (index !== -1) {
-        appState.blogs[index] = {
-          ...appState.blogs[index],
-          title,
-          topicModule,
-          tags,
-          excerpt,
-          content,
-          updatedAt: new Date().toISOString().split('T')[0]
-        };
-      }
-    } else {
-      // New
-      const newPost = {
-        id: 'blog_' + Date.now(),
-        title,
-        topicModule,
-        tags,
-        excerpt,
-        content,
-        createdAt: new Date().toISOString().split('T')[0]
-      };
-      appState.blogs.unshift(newPost);
-    }
-
-    closeBlogModal();
-    renderBlogs();
-    updateStats();
-    saveStateToCloud();
-    showToast("Technical article published!");
-  };
-
-  window.editBlog = function(blogId) {
-    const blog = appState.blogs.find(b => b.id === blogId);
-    if (!blog) return;
-
-    openBlogModal();
-    document.getElementById('blogPostId').value = blog.id;
-    document.getElementById('blogEditorModalTitle').textContent = 'Edit Technical Article';
-    document.getElementById('blogTitleInput').value = blog.title;
-    document.getElementById('blogTopicSelect').value = blog.topicModule;
-    document.getElementById('blogTagsInput').value = (blog.tags || []).join(', ');
-    document.getElementById('blogExcerptInput').value = blog.excerpt;
-    document.getElementById('blogContentInput').value = blog.content;
-  };
-
-  window.deleteBlog = function(blogId) {
-    showCustomConfirm("Delete Article", "Are you sure you want to delete this technical article permanently?", () => {
-      appState.blogs = appState.blogs.filter(b => b.id !== blogId);
-      renderBlogs();
-      updateStats();
-      saveStateToCloud();
-      showToast("Article deleted.");
-    });
-  };
-
-  window.readBlog = function(blogId) {
-    const blog = appState.blogs.find(b => b.id === blogId);
-    if (!blog) return;
-
-    document.getElementById('readerTopicBadge').textContent = blog.topicModule || 'General';
-    document.getElementById('readerDate').textContent = blog.createdAt || 'Recent';
-    document.getElementById('readerTitle').textContent = blog.title;
-    document.getElementById('readerExcerpt').textContent = blog.excerpt;
-
-    const tagsContainer = document.getElementById('readerTags');
-    tagsContainer.innerHTML = (blog.tags || []).map(tag => `
-      <span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-800 text-neutral-300 border border-surface-700">#${escapeHtml(tag)}</span>
-    `).join('');
-
-    // Format Markdown content with headings, paragraphs, and code blocks
-    document.getElementById('readerContent').innerHTML = parseSimpleMarkdown(blog.content);
-
-    document.getElementById('blogReaderModal').classList.remove('hidden');
-  };
-
-  window.closeBlogReaderModal = function() {
-    document.getElementById('blogReaderModal').classList.add('hidden');
-  };
-
-  // Safe and clean parser for Markdown blocks & Code Highlighting
-  function parseSimpleMarkdown(text) {
-    if (!text) return '';
-    const lines = text.split('\n');
-    let html = '';
-    let inCodeBlock = false;
-    let codeBuffer = '';
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-
-      if (line.startsWith('```')) {
-        if (!inCodeBlock) {
-          inCodeBlock = true;
-          codeBuffer = '';
-        } else {
-          inCodeBlock = false;
-          html += `<pre class="bg-surface-900 border border-surface-700 p-4 rounded-xl font-mono text-xs text-brand-300 overflow-x-auto my-3"><code>${escapeHtml(codeBuffer)}</code></pre>`;
-        }
-        continue;
-      }
-
-      if (inCodeBlock) {
-        codeBuffer += line + '\n';
-        continue;
-      }
-
-      if (line.startsWith('### ')) {
-        html += `<h4 class="text-sm font-bold text-white mt-4 mb-1">${escapeHtml(line.slice(4))}</h4>`;
-      } else if (line.startsWith('## ')) {
-        html += `<h3 class="text-base font-bold text-white mt-5 mb-2">${escapeHtml(line.slice(3))}</h3>`;
-      } else if (line.startsWith('# ')) {
-        html += `<h2 class="text-lg font-bold text-white mt-6 mb-2">${escapeHtml(line.slice(2))}</h2>`;
-      } else if (line.startsWith('- ') || line.startsWith('* ')) {
-        html += `<li class="ml-4 list-disc text-neutral-300 my-0.5">${escapeHtml(line.slice(2))}</li>`;
-      } else if (line.trim() === '') {
-        html += '<div class="h-2"></div>';
-      } else {
-        html += `<p class="my-1.5 leading-relaxed text-neutral-300">${escapeHtml(line)}</p>`;
-      }
-    }
-
-    if (inCodeBlock) {
-      html += `<pre class="bg-surface-900 border border-surface-700 p-4 rounded-xl font-mono text-xs text-brand-300 overflow-x-auto my-3"><code>${escapeHtml(codeBuffer)}</code></pre>`;
-    }
-
-    return html;
   }
 
   function escapeHtml(str) {
@@ -1644,9 +1195,9 @@
     if (!container) return;
 
     const toast = document.createElement('div');
-    toast.className = "pointer-events-auto bg-surface-850 border border-surface-700 text-neutral-200 px-4 py-2.5 rounded-xl shadow-xl text-xs font-medium flex items-center space-x-2 transition-all transform duration-300 translate-y-2 opacity-0";
+    toast.className = "pointer-events-auto bg-[#141b27] border border-white/10 text-neutral-100 px-4 py-2.5 rounded-2xl shadow-2xl text-xs font-medium flex items-center space-x-2 transition-all transform duration-300 translate-y-2 opacity-0";
     toast.innerHTML = `
-      <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
       <span>${escapeHtml(message)}</span>
     `;
 
@@ -1668,8 +1219,8 @@
 
     const btnContainer = document.getElementById('dialogButtons');
     btnContainer.innerHTML = `
-      <button onclick="closeDialog()" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-surface-750 hover:bg-surface-700 text-neutral-300">Cancel</button>
-      <button id="dialogConfirmBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-rose-600 hover:bg-rose-500 text-white">Delete</button>
+      <button onclick="closeDialog()" class="px-4 py-2 text-xs font-semibold rounded-2xl bg-white/10 hover:bg-white/15 text-neutral-300 cursor-pointer">Cancel</button>
+      <button id="dialogConfirmBtn" class="px-4 py-2 text-xs font-bold rounded-2xl bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">Remove</button>
     `;
 
     document.getElementById('dialogConfirmBtn').onclick = () => {
@@ -1681,15 +1232,119 @@
   }
 
   window.closeDialog = function() {
-    document.getElementById('customDialogModal').classList.add('hidden');
+    document.getElementById('customDialogModal')?.classList.add('hidden');
   };
 
-  // Run on startup
-  window.addEventListener('DOMContentLoaded', () => {
-    setupCloudSync();
-  });
+  function logDiag(msg) {
+    const el = document.getElementById('diagSyncLog');
+    if (el) {
+      el.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    }
+  }
+
+  function setDiagBadge(elementId, text, classNames) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    el.textContent = text;
+    el.className = `px-2.5 py-0.5 rounded-full text-[10px] ${classNames}`;
+  }
+
+  window.openDiagnosticsModal = function() {
+    document.getElementById('diagnosticsModal')?.classList.remove('hidden');
+  };
+
+  window.closeDiagnosticsModal = function() {
+    document.getElementById('diagnosticsModal')?.classList.add('hidden');
+  };
+
+  window.testManualSync = async function() {
+    logDiag("Triggering manual sync...");
+    await persistState();
+    showToast("Sync test dispatched!");
+  };
+
+  function updateSyncBadge(isOk, text) {
+    const badge = document.getElementById('syncStatusBadge');
+    const label = document.getElementById('syncStatusText');
+    const dot = document.getElementById('syncStatusDot');
+    if (!badge || !label) return;
+    label.textContent = text;
+    if (isOk) {
+      badge.className = "flex items-center space-x-2 px-3 py-2 rounded-2xl text-[11px] font-mono bg-white/10 border border-white/20 text-white hover:border-white/30 transition-all cursor-pointer shadow-sm";
+      dot.className = "w-2 h-2 rounded-full bg-white";
+    } else {
+      badge.className = "flex items-center space-x-2 px-3 py-2 rounded-2xl text-[11px] font-mono bg-[#161c27] border border-white/10 text-neutral-300 hover:border-white/20 transition-all cursor-pointer shadow-sm";
+      dot.className = "w-2 h-2 rounded-full bg-neutral-500";
+    }
+  }
+
+  async function initFirebaseRealtimeSync() {
+    // 1. Load cached data from localStorage immediately
+    loadLocalCache();
+    renderRoadmap();
+    updateStats();
+
+    // 2. Immediate REST fetch from Realtime Database
+    try {
+      const res = await fetch(`${configuredFirebase.databaseURL}/beyond_sigma/vault.json`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data && typeof data === 'object') {
+          if (data.topicStatus) appState.topicStatus = data.topicStatus;
+          if (data.videos && Array.isArray(data.videos)) appState.videos = data.videos;
+          saveLocalCache();
+          renderRoadmap();
+          updateStats();
+          setDiagBadge('diagRtdbStatus', 'Active (200 OK)', 'text-emerald-400 bg-emerald-950/60');
+          updateSyncBadge(true, "Realtime DB Synced");
+          logDiag("Retrieved " + (data.videos?.length || 0) + " videos from Realtime Database.");
+        }
+      } else {
+        setDiagBadge('diagRtdbStatus', 'Auth/Rules Needed (' + res.status + ')', 'text-amber-400 bg-amber-950/60');
+        logDiag("RTDB fetch returned status: " + res.status + " (Local cache is active)");
+      }
+    } catch (e) {
+      logDiag("Direct RTDB fetch note: " + e.message);
+    }
+
+    // 3. Initialize Pure Realtime Database SDK
+    try {
+      const app = initializeApp(configuredFirebase);
+      auth = getAuth(app);
+      rtdb = getDatabase(app);
+
+      // Try anonymous authentication if permitted
+      try {
+        await signInAnonymously(auth);
+        logDiag("Auth: Connected anonymously to Firebase");
+      } catch (authErr) {
+        logDiag("Auth note: " + authErr.code + " (Operating in Direct Mode)");
+      }
+
+      // Realtime Database live sync listener
+      const vaultRef = ref(rtdb, 'beyond_sigma/vault');
+      onValue(vaultRef, (snapshot) => {
+        const data = snapshot.val();
+        if (data && typeof data === 'object') {
+          if (data.topicStatus) appState.topicStatus = data.topicStatus;
+          if (data.videos && Array.isArray(data.videos)) appState.videos = data.videos;
+          saveLocalCache();
+          renderRoadmap();
+          updateStats();
+          updateSyncBadge(true, "Realtime DB Live");
+        }
+      }, (error) => {
+        logDiag("RTDB onValue note: " + error.message);
+      });
+
+    } catch (err) {
+      logDiag("Firebase init warning: " + err.message);
+    }
+  }
+
+  // Start initialization immediately
+  initFirebaseRealtimeSync();
 </script>
 
 </body>
 </html>
-```
